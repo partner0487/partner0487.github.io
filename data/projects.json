@@ -93,7 +93,7 @@
       },
       {
         "name": "海大資工 學分計算機",
-        "desc": "海大資工學分計算 Android App。",
+        "desc": "輸入姓名學號、勾選已修完的課程，就能算出各類學分還差多少，支援匯入匯出。",
         "lang": "kotlin",
         "icon": "images/projects/ntou-credit.png",
         "links": [{ "label": "GitHub", "url": "https://github.com/partner0487/NTOU-credit-calculation" }]

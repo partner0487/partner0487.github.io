@@ -44,7 +44,7 @@
       },
       {
         "name": "hoyoTTS",
-        "desc": "用 OCR 讀遊戲劇情的文字和角色名稱，再用 AI 配音念出來。",
+        "desc": "擷取原神的遊戲畫面，用 OCR 辨識劇情對話的角色和台詞，再用本機的 GPT-SoVITS 角色語音模型念出來。",
         "lang": "python",
         "links": [{ "label": "GitHub", "url": "https://github.com/partner0487/hoyoTTS" }]
       },

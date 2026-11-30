@@ -1,18 +1,5 @@
 [
   {
-    "category": "實驗室計畫",
-    "projects": [
-      {
-        "name": "棒球打擊動作分析",
-        "desc": "用兩台相機從正面和側面同步錄影，YOLO 抓打者和球棒、ViTPose 抓骨架，分析揮棒動作和 3D 姿態。和台鋼雄鷹棒球隊合作，我負責系統的開發和優化。",
-        "lang": "python",
-        "id": "hitter-skeleton",
-        "private": true,
-        "links": []
-      }
-    ]
-  },
-  {
     "category": "碩士課程",
     "projects": [
       {
@@ -46,6 +33,7 @@
         "name": "hoyoTTS",
         "desc": "擷取原神的遊戲畫面，用 OCR 辨識劇情對話的角色和台詞，再用本機的 GPT-SoVITS 角色語音模型念出來。",
         "lang": "python",
+        "icon": "images/projects/hoyo-tts.png",
         "links": [{ "label": "GitHub", "url": "https://github.com/partner0487/hoyoTTS" }]
       },
       {

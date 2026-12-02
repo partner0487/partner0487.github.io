@@ -53,7 +53,7 @@
     { "name": "PHP", "base": 6, "from": "崩鐵圖鑑的後端", "github": "PHP", "langs": [] },
     { "name": "Kotlin", "base": 6, "from": "Android 行動裝置軟體設計，做了學分計算機", "github": "Kotlin", "langs": ["kotlin"] },
     { "name": "Dart", "base": 2, "from": "用 Flutter 做任務系統", "github": "Dart", "langs": ["dart"] },
-    { "name": "C#", "base": 1, "from": "2024 年玩 Unity 時寫了 AR 擲筊，2026 年整理後重新上傳", "github": "C#", "langs": ["unity"] }
+    { "name": "C#", "base": 2, "from": "2024 年玩 Unity 時寫了 AR 擲筊，2026 年整理後重新上傳", "github": "C#", "langs": ["unity"] }
   ],
   "lifeSkills": [
     { "name": "睡覺", "value": 96, "desc": "哪裡都能睡，旁邊在施工、在打仗都照睡，小樹就是跟我學的。" },

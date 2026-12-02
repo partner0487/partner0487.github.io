@@ -24,10 +24,11 @@ EXT = {
     "py": "Python", "ipynb": "Python",
     "html": "HTML", "css": "CSS", "scss": "CSS", "js": "JavaScript", "jsx": "JavaScript", "mjs": "JavaScript",
     "ts": "TypeScript", "tsx": "TypeScript", "java": "Java", "kt": "Kotlin", "kts": "Kotlin",
-    "dart": "Dart", "php": "PHP", "sql": "SQL", "v": "Verilog", "sv": "Verilog", "s": "MIPS", "asm": "MIPS",
+    "dart": "Dart", "cs": "C#", "php": "PHP", "sql": "SQL", "v": "Verilog", "sv": "Verilog", "s": "MIPS", "asm": "MIPS",
 }
 # 別人寫的套件、產生出來的檔案不算
-SKIP = ("node_modules/", "site-packages/", "third_party/", "vendor/", "dist/", "build/", ".min.")
+SKIP = ("node_modules/", "site-packages/", "third_party/", "vendor/", "dist/", "build/", ".min.",
+        "assets/samples/", "assets/mobilearttemplateassets/", "assets/textmesh pro/")  # 後面三個是 Unity 範本附的程式
 
 
 def api(path):

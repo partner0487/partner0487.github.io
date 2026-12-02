@@ -8,7 +8,7 @@
   const root = document.getElementById("status-panel");
   if (!root) return;
 
-  const langNames = { python: "Python", dart: "Dart", react: "React", kotlin: "Kotlin", html: "HTML", java: "Java" };
+  const langNames = { python: "Python", dart: "Dart", react: "React", kotlin: "Kotlin", html: "HTML", java: "Java", unity: "Unity" };
   const slug = (project) => project.id || project.links[0].url.replace(/\/+$/, "").split("/").pop().toLowerCase(); // 沒公開連結的用 id
 
   // 小工具：建立元素
@@ -224,7 +224,9 @@
           const used = projects.filter((p) => s.langs.includes(p.lang));
           const how = s.github === "*"
             ? `有 ${s.gh} 個月有 commit。`
-            : `${s.from}，累積 ${s.base} 個月` + (s.gh ? `，之後 GitHub 上又寫了 ${s.gh} 個月。` : "。");
+            : !s.base
+              ? `${s.from}，GitHub 上寫了 ${s.gh} 個月。` // 新學的，還沒有之前累積的月數
+              : `${s.from}，累積 ${s.base} 個月` + (s.gh ? `，之後 GitHub 上又寫了 ${s.gh} 個月。` : "。");
           const text = `${s.name} Lv. ${s.level}：${s.github === "*" ? `${s.from}，` : ""}${how}` +
             (used.length ? `用它做過 ${used.length} 個作品：` : "");
           let extra = null;

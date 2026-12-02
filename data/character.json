@@ -52,7 +52,8 @@
     { "name": "MIPS", "base": 6, "from": "微處理器原理與組合語言，一個學期", "github": "MIPS", "langs": [] },
     { "name": "PHP", "base": 6, "from": "崩鐵圖鑑的後端", "github": "PHP", "langs": [] },
     { "name": "Kotlin", "base": 6, "from": "Android 行動裝置軟體設計，做了學分計算機", "github": "Kotlin", "langs": ["kotlin"] },
-    { "name": "Dart", "base": 2, "from": "用 Flutter 做任務系統", "github": "Dart", "langs": ["dart"] }
+    { "name": "Dart", "base": 2, "from": "用 Flutter 做任務系統", "github": "Dart", "langs": ["dart"] },
+    { "name": "C#", "base": 0, "from": "用 Unity 做 AR 擲筊", "github": "C#", "langs": ["unity"] }
   ],
   "lifeSkills": [
     { "name": "睡覺", "value": 96, "desc": "哪裡都能睡，旁邊在施工、在打仗都照睡，小樹就是跟我學的。" },

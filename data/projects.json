@@ -62,6 +62,16 @@
           { "label": "GitHub", "url": "https://github.com/partner0487/Auto_WuwaTappo" },
           { "label": "下載", "url": "https://github.com/partner0487/Auto_WuwaTappo/releases/latest" }
         ]
+      },
+      {
+        "name": "AR 擲筊",
+        "desc": "用手機鏡頭在真實的地面上擲筊：雙手捧筊、伸手、鬆手，筊杯靠真實物理落地，判斷聖筊、笑筊或陰筊，沒有任何機率加權。用 Unity 6 和 AR Foundation 做，支援 ARCore / ARKit。",
+        "lang": "unity",
+        "icon": "images/projects/jiaobei-ar.png",
+        "links": [
+          { "label": "GitHub", "url": "https://github.com/partner0487/Jiaobei_AR" },
+          { "label": "下載", "url": "https://github.com/partner0487/Jiaobei_AR/releases" }
+        ]
       }
     ]
   },

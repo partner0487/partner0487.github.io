@@ -230,7 +230,7 @@ function showGround(show, total = 0.8) {
 // 開箱後掉落物不要蓋到草地
 const groundHeight = () => (dropped && groundBs ? groundBs * 2 : 0);
 
-const langNames = { python: "Python", dart: "Dart", react: "React", kotlin: "Kotlin", html: "HTML", java: "Java" };
+const langNames = { python: "Python", dart: "Dart", react: "React", kotlin: "Kotlin", html: "HTML", java: "Java", unity: "Unity" };
 
 const HINT_CLOSED = "Click to open";
 const HINT_OPEN = "Pick one!";

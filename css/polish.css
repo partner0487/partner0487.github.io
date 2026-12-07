@@ -248,6 +248,11 @@
   color: var(--text) !important;
 }
 
+/* 學歷區塊在手機寬度有 u-align-left-sm/xs，標題會靠左、底下的線卻置中 */
+#sec-6049 > .u-sheet > .u-text-1 {
+  text-align: center;
+}
+
 #research .u-text-1,
 #sec-6049 > .u-sheet > .u-text-1 {
   margin-top: 96px;
@@ -255,7 +260,7 @@
 
 #research .u-line-1,
 #sec-6049 .u-line-1 {
-  width: 64px;
+  width: 64px !important; /* 蓋過 .u-expanded-width-xs 的 width: 100% !important */
   height: 4px;
   margin: 18px auto 0;
   border: 0;
@@ -333,6 +338,13 @@
 #sec-6049 .u-list-item .school-info {
   grid-area: school;
   align-self: start;
+}
+
+/* Nicepage 在 1199px 以下替學校名稱、年份加了 100~500px 的 margin-right（給舊的負 margin 排版用），
+   在 grid 裡會把格子擠到只剩一個字寬，名字變成直的 */
+#sec-6049 .u-list-item .school-info h5,
+#sec-6049 .u-list-item > .u-container-layout > p.u-text {
+  margin-right: 0 !important;
 }
 
 #sec-6049 .u-list-item > .u-container-layout > p.u-text {

@@ -5,7 +5,7 @@
   if (!root) return;
 
   const DIFF = { Easy: ["easy", "簡單"], Medium: ["medium", "中等"], Hard: ["hard", "困難"] };
-  const PAGE = 10; // 題目列表一開始顯示幾題
+  const PAGE = 5; // 題目列表一開始顯示幾題
   const fmt = (n) => n.toLocaleString("en-US");
   const el = (tag, cls, text) => {
     const e = document.createElement(tag);

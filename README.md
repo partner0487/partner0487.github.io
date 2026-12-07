@@ -79,7 +79,7 @@
 - **封面**：[scripts/anime_covers.py](scripts/anime_covers.py) 用 Bangumi（有中文片名）搜尋、比對片名挑最像的，找不到再用 AniList；下載成 280px 寬的 WebP 放在 images/anime，對應記在 [data/anime-covers.json](data/anime-covers.json)，對錯的可以手動指定關鍵字或條目編號再跑一次。`--sheet` 會輸出一張全部封面的總覽圖方便檢查
 
 
-**我的 LeetCode**（遊戲和動漫中間；[js/leetcode.js](js/leetcode.js)、[css/leetcode.css](css/leetcode.css)）
+**我的 LeetCode**（動漫清單下面，頁面最後一區；[js/leetcode.js](js/leetcode.js)、[css/leetcode.css](css/leetcode.css)）
 - 難度圓環（簡單／中等／困難各解幾題、全站各有幾題）、統計數字（通過率、寫題天數、最長連續、提交次數）、最近一年的提交熱力圖、前十名標籤（點了篩選題目）、可以依難度／標籤／關鍵字篩選的題目列表，每題連到 LeetCode 題目和 GitHub 上的程式碼
 - 資料：[scripts/leetcode.py](scripts/leetcode.py) 把 LeetCode 公開的 GraphQL（帳號 `i6bpDvBt7B`，不用登入）和 [myLeetCode](https://github.com/partner0487/myLeetCode) repo（檔名 = 題號）整理成 [data/leetcode.json](data/leetcode.json)，GitHub Action（[.github/workflows/leetcode.yml](.github/workflows/leetcode.yml)）每天跑一次，有變化才 commit。題目的題名、難度、標籤查過就存著，之後只查新題
 - 每題可以在 `.cpp` 開頭註解自己寫說明（都選填），列表會顯示：`@approach 方法`、`@complexity 時間 / 空間`、`@note 心得`

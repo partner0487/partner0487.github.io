@@ -148,6 +148,32 @@
       <video id="background-video" autoplay muted loop class="background-video"></video>
     </div>
   </section>
+  <section class="u-align-center u-section-3" >
+    <div class="anime-label">
+      <div class="line1">我的動漫清單</div>
+    </div>
+
+    <!-- 一個分類排成一圈 3D 環形卡牌（js/anime.js） -->
+    <div class="anime-board">
+      <div class="anime-toolbar">
+        <div class="anime-tabs" role="tablist" aria-label="分類"></div>
+        <div class="search-container">
+          <input type="search" id="search-input" placeholder="搜尋片名…" autocomplete="off" aria-label="搜尋片名">
+          <span class="anime-search-hint" aria-live="polite"></span>
+        </div>
+      </div>
+      <div class="anime-stage" tabindex="0">
+        <div class="anime-ring-wrap">
+          <div class="anime-ring"></div>
+        </div>
+      </div>
+      <div class="anime-info" aria-live="polite">
+        <h3 class="anime-info-title"></h3>
+        <div class="anime-info-meta"></div>
+      </div>
+      <p class="anime-credit">封面來源：<a href="https://bgm.tv/" target="_blank" rel="noopener">Bangumi 番組計劃</a>、<a href="https://anilist.co/" target="_blank" rel="noopener">AniList</a></p>
+    </div>
+  </section>
   <!-- LeetCode：內容由 js/leetcode.js 讀 data/leetcode.json 產生（scripts/leetcode.py 每天更新） -->
   <section class="lc-section" id="leetcode" aria-labelledby="lc-title">
     <div class="lc-label">
@@ -196,32 +222,6 @@
         <ul class="lc-list"></ul>
         <button type="button" class="lc-more" hidden></button>
       </div>
-    </div>
-  </section>
-  <section class="u-align-center u-section-3" >
-    <div class="anime-label">
-      <div class="line1">我的動漫清單</div>
-    </div>
-
-    <!-- 一個分類排成一圈 3D 環形卡牌（js/anime.js） -->
-    <div class="anime-board">
-      <div class="anime-toolbar">
-        <div class="anime-tabs" role="tablist" aria-label="分類"></div>
-        <div class="search-container">
-          <input type="search" id="search-input" placeholder="搜尋片名…" autocomplete="off" aria-label="搜尋片名">
-          <span class="anime-search-hint" aria-live="polite"></span>
-        </div>
-      </div>
-      <div class="anime-stage" tabindex="0">
-        <div class="anime-ring-wrap">
-          <div class="anime-ring"></div>
-        </div>
-      </div>
-      <div class="anime-info" aria-live="polite">
-        <h3 class="anime-info-title"></h3>
-        <div class="anime-info-meta"></div>
-      </div>
-      <p class="anime-credit">封面來源：<a href="https://bgm.tv/" target="_blank" rel="noopener">Bangumi 番組計劃</a>、<a href="https://anilist.co/" target="_blank" rel="noopener">AniList</a></p>
     </div>
   </section>
 

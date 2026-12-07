@@ -199,6 +199,8 @@
   //   + GitHub 上 githubFrom 之後有 commit 改到這個語言的月份（data/github-activity.json，每週自動更新）
   // Git 比較特別：有 commit 的月份全部都算。
   function skillLevels(c, activity) {
+    if (activity.since > c.githubFrom) // github-activity.json 比 githubFrom 晚開始算，中間的月份會少掉
+      console.warn(`github-activity.json 從 ${activity.since} 開始算，但 githubFrom 是 ${c.githubFrom}：要重跑 scripts/github_activity.py`);
     c.skills.forEach((s) => {
       if (s.github === "*") {
         s.gh = activity.commitMonths.length;
@@ -225,7 +227,7 @@
           const how = s.github === "*"
             ? `有 ${s.gh} 個月有 commit。`
             : !s.base
-              ? `${s.from}，GitHub 上寫了 ${s.gh} 個月。` // 新學的，還沒有之前累積的月數
+              ? `${s.from}` + (s.gh ? `，GitHub 上寫了 ${s.gh} 個月。` : "。") // 新學的，還沒有之前累積的月數
               : `${s.from}，累積 ${s.base} 個月` + (s.gh ? `，之後 GitHub 上又寫了 ${s.gh} 個月。` : "。");
           const text = `${s.name} Lv. ${s.level}：${s.github === "*" ? `${s.from}，` : ""}${how}` +
             (used.length ? `用它做過 ${used.length} 個作品：` : "");

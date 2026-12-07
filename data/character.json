@@ -40,10 +40,10 @@
   "skills": [
     { "name": "C++", "base": 48, "from": "高中自學到 APCS，大學的程式設計、資料結構、演算法、圖論演算法，加上 CPE 和 LeetCode", "github": "C++", "langs": [] },
     { "name": "Git", "github": "*", "from": "用 Git 把作品推上 GitHub", "langs": [] },
-    { "name": "Python", "base": 36, "from": "Python 程式語言、人工智慧、大數據、機器學習、畢業專題，還有現在的研究", "github": "Python", "langs": ["python"] },
-    { "name": "JavaScript", "base": 22, "from": "網頁程式設計、軟體工程的拍賣網站、資料庫的遊戲圖鑑，還有這個網站", "github": "JavaScript", "langs": ["react", "html"] },
-    { "name": "HTML", "base": 22, "from": "網頁程式設計、軟體工程的拍賣網站、資料庫的遊戲圖鑑，還有這個網站", "github": "HTML", "langs": ["html"] },
-    { "name": "CSS", "base": 22, "from": "跟 HTML 一起寫的，這個網站的樣式也是", "github": "CSS", "langs": ["html"] },
+    { "name": "Python", "base": 35, "from": "Python 程式語言、人工智慧、大數據、機器學習、畢業專題，還有現在的研究", "github": "Python", "langs": ["python"] },
+    { "name": "JavaScript", "base": 21, "from": "網頁程式設計、軟體工程的拍賣網站、資料庫的遊戲圖鑑，還有這個網站", "github": "JavaScript", "langs": ["react", "html"] },
+    { "name": "HTML", "base": 21, "from": "網頁程式設計、軟體工程的拍賣網站、資料庫的遊戲圖鑑，還有這個網站", "github": "HTML", "langs": ["html"] },
+    { "name": "CSS", "base": 21, "from": "跟 HTML 一起寫的，這個網站的樣式也是", "github": "CSS", "langs": ["html"] },
     { "name": "SQL", "base": 12, "from": "資料庫系統，加上專案裡用到的資料庫", "github": "SQL", "langs": [] },
     { "name": "Java", "base": 10, "from": "JAVA 程式設計和它的期末專案", "github": "Java", "langs": ["java"] },
     { "name": "TypeScript", "base": 10, "from": "軟體工程的海大拍賣平台", "github": "TypeScript", "langs": ["react"] },
@@ -51,8 +51,8 @@
     { "name": "Verilog", "base": 6, "from": "數位系統設計，一個學期", "github": "Verilog", "langs": [] },
     { "name": "MIPS", "base": 6, "from": "微處理器原理與組合語言，一個學期", "github": "MIPS", "langs": [] },
     { "name": "PHP", "base": 6, "from": "崩鐵圖鑑的後端", "github": "PHP", "langs": [] },
-    { "name": "Kotlin", "base": 6, "from": "Android 行動裝置軟體設計，做了學分計算機", "github": "Kotlin", "langs": ["kotlin"] },
-    { "name": "Dart", "base": 2, "from": "用 Flutter 做任務系統", "github": "Dart", "langs": ["dart"] },
+    { "name": "Kotlin", "base": 5, "from": "Android 行動裝置軟體設計，做了學分計算機", "github": "Kotlin", "langs": ["kotlin"] },
+    { "name": "Dart", "base": 1, "from": "用 Flutter 做任務系統", "github": "Dart", "langs": ["dart"] },
     { "name": "C#", "base": 1, "from": "2024 年玩 Unity 時寫了 AR 擲筊，2026 年整理後重新上傳", "github": "C#", "langs": ["unity"] }
   ],
   "lifeSkills": [

@@ -27,8 +27,9 @@ EXT = {
     "dart": "Dart", "cs": "C#", "php": "PHP", "sql": "SQL", "v": "Verilog", "sv": "Verilog", "s": "MIPS", "asm": "MIPS",
 }
 # 別人寫的套件、產生出來的檔案不算
-SKIP = ("node_modules/", "site-packages/", "third_party/", "vendor/", "dist/", "build/", ".min.",
-        "assets/samples/", "assets/mobilearttemplateassets/", "assets/textmesh pro/")  # 後面三個是 Unity 範本附的程式
+# 資料夾要整段相符（build/ 不會比中 rebuild/）
+SKIP_DIRS = ("node_modules/", "site-packages/", "third_party/", "vendor/", "dist/", "build/",
+             "assets/samples/", "assets/mobilearttemplateassets/", "assets/textmesh pro/")  # 後面三個是 Unity 範本附的程式
 
 
 def api(path):
@@ -66,7 +67,7 @@ def main():
             for f in api(f"repos/{USER}/{name}/commits/{c['sha']}").get("files", []):
                 path = f["filename"].lower()
                 base = path.rsplit("/", 1)[-1]
-                if any(s in path for s in SKIP) or "." not in base:
+                if any("/" + d in "/" + path for d in SKIP_DIRS) or ".min." in base or "." not in base:
                     continue
                 lang = EXT.get(base.rsplit(".", 1)[-1])
                 if lang:

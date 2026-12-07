@@ -1,0 +1,1107 @@
+{
+ "username": "i6bpDvBt7B",
+ "solved": {
+  "all": 70,
+  "easy": 27,
+  "medium": 42,
+  "hard": 1
+ },
+ "questions": {
+  "all": 4137,
+  "easy": 979,
+  "medium": 2160,
+  "hard": 998
+ },
+ "ranking": 2264751,
+ "submissions": 193,
+ "acceptance": 69.4,
+ "tags": [
+  {
+   "name": "Array",
+   "slug": "array",
+   "level": "fundamental",
+   "count": 38
+  },
+  {
+   "name": "String",
+   "slug": "string",
+   "level": "fundamental",
+   "count": 23
+  },
+  {
+   "name": "Hash Table",
+   "slug": "hash-table",
+   "level": "intermediate",
+   "count": 18
+  },
+  {
+   "name": "Math",
+   "slug": "math",
+   "level": "intermediate",
+   "count": 18
+  },
+  {
+   "name": "Greedy",
+   "slug": "greedy",
+   "level": "intermediate",
+   "count": 13
+  },
+  {
+   "name": "Dynamic Programming",
+   "slug": "dynamic-programming",
+   "level": "advanced",
+   "count": 9
+  },
+  {
+   "name": "Sorting",
+   "slug": "sorting",
+   "level": "fundamental",
+   "count": 8
+  },
+  {
+   "name": "Stack",
+   "slug": "stack",
+   "level": "fundamental",
+   "count": 8
+  },
+  {
+   "name": "Matrix",
+   "slug": "matrix",
+   "level": "fundamental",
+   "count": 6
+  },
+  {
+   "name": "Game Theory",
+   "slug": "game-theory",
+   "level": "advanced",
+   "count": 5
+  },
+  {
+   "name": "Sliding Window",
+   "slug": "sliding-window",
+   "level": "intermediate",
+   "count": 5
+  },
+  {
+   "name": "Breadth-First Search",
+   "slug": "breadth-first-search",
+   "level": "intermediate",
+   "count": 4
+  },
+  {
+   "name": "Binary Search",
+   "slug": "binary-search",
+   "level": "intermediate",
+   "count": 3
+  },
+  {
+   "name": "Bit Manipulation",
+   "slug": "bit-manipulation",
+   "level": "intermediate",
+   "count": 3
+  },
+  {
+   "name": "Depth-First Search",
+   "slug": "depth-first-search",
+   "level": "intermediate",
+   "count": 3
+  },
+  {
+   "name": "Simulation",
+   "slug": "simulation",
+   "level": "fundamental",
+   "count": 3
+  },
+  {
+   "name": "Tree",
+   "slug": "tree",
+   "level": "intermediate",
+   "count": 3
+  },
+  {
+   "name": "Two Pointers",
+   "slug": "two-pointers",
+   "level": "fundamental",
+   "count": 3
+  },
+  {
+   "name": "Binary Tree",
+   "slug": "binary-tree",
+   "level": "intermediate",
+   "count": 2
+  },
+  {
+   "name": "Graph Theory",
+   "slug": "graph",
+   "level": "intermediate",
+   "count": 2
+  },
+  {
+   "name": "Linked List",
+   "slug": "linked-list",
+   "level": "fundamental",
+   "count": 2
+  },
+  {
+   "name": "Union-Find",
+   "slug": "union-find",
+   "level": "advanced",
+   "count": 2
+  },
+  {
+   "name": "Backtracking",
+   "slug": "backtracking",
+   "level": "advanced",
+   "count": 1
+  },
+  {
+   "name": "Binary Indexed Tree",
+   "slug": "binary-indexed-tree",
+   "level": "advanced",
+   "count": 1
+  },
+  {
+   "name": "Enumeration",
+   "slug": "enumeration",
+   "level": "fundamental",
+   "count": 1
+  },
+  {
+   "name": "Recursion",
+   "slug": "recursion",
+   "level": "intermediate",
+   "count": 1
+  },
+  {
+   "name": "Segment Tree",
+   "slug": "segment-tree",
+   "level": "advanced",
+   "count": 1
+  },
+  {
+   "name": "Shortest Path",
+   "slug": "shortest-path",
+   "level": "advanced",
+   "count": 1
+  }
+ ],
+ "calendar": {
+  "days": {
+   "2026-02-25": 2,
+   "2026-06-01": 4,
+   "2026-06-05": 1,
+   "2026-06-06": 2,
+   "2026-06-08": 5,
+   "2026-06-11": 4,
+   "2026-06-12": 11,
+   "2026-06-15": 7,
+   "2026-06-16": 4,
+   "2026-06-29": 1,
+   "2026-07-02": 8,
+   "2026-07-03": 4,
+   "2026-07-04": 4,
+   "2026-07-05": 3,
+   "2026-07-06": 5,
+   "2026-08-01": 3,
+   "2026-08-02": 3,
+   "2026-08-03": 3,
+   "2026-08-04": 1,
+   "2026-08-12": 5,
+   "2026-08-13": 7,
+   "2026-08-14": 2,
+   "2026-08-15": 2,
+   "2026-08-16": 3,
+   "2026-08-18": 8,
+   "2026-08-19": 4,
+   "2026-08-20": 2,
+   "2026-08-21": 1,
+   "2026-08-24": 3,
+   "2026-08-25": 2,
+   "2026-08-26": 3,
+   "2026-08-27": 2,
+   "2026-08-28": 1,
+   "2026-08-29": 1,
+   "2026-08-30": 1,
+   "2026-08-31": 4,
+   "2026-09-01": 3,
+   "2026-09-02": 1,
+   "2026-09-03": 1,
+   "2026-09-04": 1,
+   "2026-09-05": 1,
+   "2026-09-06": 4,
+   "2026-09-07": 2,
+   "2026-09-08": 1,
+   "2026-09-09": 5,
+   "2026-09-10": 1,
+   "2026-09-13": 4,
+   "2026-09-14": 3,
+   "2026-09-15": 5,
+   "2026-09-17": 2,
+   "2026-09-18": 2,
+   "2026-09-19": 1,
+   "2026-09-20": 1,
+   "2026-09-21": 5,
+   "2026-09-22": 1,
+   "2026-09-24": 1,
+   "2026-09-27": 2,
+   "2026-09-28": 1,
+   "2026-09-30": 2,
+   "2026-10-01": 3,
+   "2026-10-02": 1,
+   "2026-10-03": 2,
+   "2026-10-04": 2,
+   "2026-10-05": 1,
+   "2026-10-06": 1,
+   "2026-10-09": 4,
+   "2026-10-14": 1,
+   "2026-10-15": 2
+  },
+  "maxStreak": 18,
+  "activeDays": 68
+ },
+ "problems": [
+  {
+   "id": 1,
+   "title": "Two Sum",
+   "slug": "two-sum",
+   "difficulty": "Easy",
+   "tags": [
+    "Array",
+    "Hash Table"
+   ],
+   "code": "https://github.com/partner0487/myLeetCode/blob/main/1.cpp"
+  },
+  {
+   "id": 5,
+   "title": "Longest Palindromic Substring",
+   "slug": "longest-palindromic-substring",
+   "difficulty": "Medium",
+   "tags": [
+    "Two Pointers",
+    "String",
+    "Dynamic Programming",
+    "Manacher"
+   ],
+   "code": "https://github.com/partner0487/myLeetCode/blob/main/5.cpp"
+  },
+  {
+   "id": 20,
+   "title": "Valid Parentheses",
+   "slug": "valid-parentheses",
+   "difficulty": "Easy",
+   "tags": [
+    "String",
+    "Stack",
+    "Bracket Sequences"
+   ],
+   "code": "https://github.com/partner0487/myLeetCode/blob/main/20.cpp"
+  },
+  {
+   "id": 22,
+   "title": "Generate Parentheses",
+   "slug": "generate-parentheses",
+   "difficulty": "Medium",
+   "tags": [
+    "String",
+    "Dynamic Programming",
+    "Backtracking",
+    "Bracket Sequences"
+   ],
+   "code": "https://github.com/partner0487/myLeetCode/blob/main/22.cpp"
+  },
+  {
+   "id": 115,
+   "title": "Distinct Subsequences",
+   "slug": "distinct-subsequences",
+   "difficulty": "Hard",
+   "tags": [
+    "String",
+    "Dynamic Programming"
+   ],
+   "code": "https://github.com/partner0487/myLeetCode/blob/main/115.cpp"
+  },
+  {
+   "id": 459,
+   "title": "Repeated Substring Pattern",
+   "slug": "repeated-substring-pattern",
+   "difficulty": "Easy",
+   "tags": [
+    "String",
+    "String Matching",
+    "Z Algorithm",
+    "Knuth–Morris–Pratt Algorithm"
+   ],
+   "code": "https://github.com/partner0487/myLeetCode/blob/main/459.cpp"
+  },
+  {
+   "id": 486,
+   "title": "Predict the Winner",
+   "slug": "predict-the-winner",
+   "difficulty": "Medium",
+   "tags": [
+    "Array",
+    "Math",
+    "Dynamic Programming",
+    "Recursion",
+    "Minimax",
+    "Game Theory",
+    "Zero-Sum Game"
+   ],
+   "code": "https://github.com/partner0487/myLeetCode/blob/main/486.cpp"
+  },
+  {
+   "id": 561,
+   "title": "Array Partition",
+   "slug": "array-partition",
+   "difficulty": "Easy",
+   "tags": [
+    "Array",
+    "Greedy",
+    "Sorting",
+    "Counting Sort"
+   ],
+   "code": "https://github.com/partner0487/myLeetCode/blob/main/561.cpp"
+  },
+  {
+   "id": 678,
+   "title": "Valid Parenthesis String",
+   "slug": "valid-parenthesis-string",
+   "difficulty": "Medium",
+   "tags": [
+    "String",
+    "Dynamic Programming",
+    "Stack",
+    "Greedy",
+    "Bracket Sequences"
+   ],
+   "code": "https://github.com/partner0487/myLeetCode/blob/main/678.cpp"
+  },
+  {
+   "id": 835,
+   "title": "Image Overlap",
+   "slug": "image-overlap",
+   "difficulty": "Medium",
+   "tags": [
+    "Array",
+    "Matrix"
+   ],
+   "code": "https://github.com/partner0487/myLeetCode/blob/main/835.cpp"
+  },
+  {
+   "id": 836,
+   "title": "Rectangle Overlap",
+   "slug": "rectangle-overlap",
+   "difficulty": "Easy",
+   "tags": [
+    "Math",
+    "Geometry"
+   ],
+   "code": "https://github.com/partner0487/myLeetCode/blob/main/836.cpp"
+  },
+  {
+   "id": 856,
+   "title": "Score of Parentheses",
+   "slug": "score-of-parentheses",
+   "difficulty": "Medium",
+   "tags": [
+    "String",
+    "Stack",
+    "Bracket Sequences"
+   ],
+   "code": "https://github.com/partner0487/myLeetCode/blob/main/856.cpp"
+  },
+  {
+   "id": 877,
+   "title": "Stone Game",
+   "slug": "stone-game",
+   "difficulty": "Medium",
+   "tags": [
+    "Array",
+    "Math",
+    "Dynamic Programming",
+    "Minimax",
+    "Game Theory",
+    "Zero-Sum Game"
+   ],
+   "code": "https://github.com/partner0487/myLeetCode/blob/main/877.cpp"
+  },
+  {
+   "id": 921,
+   "title": "Minimum Add to Make Parentheses Valid",
+   "slug": "minimum-add-to-make-parentheses-valid",
+   "difficulty": "Medium",
+   "tags": [
+    "String",
+    "Stack",
+    "Greedy",
+    "Bracket Sequences"
+   ],
+   "code": "https://github.com/partner0487/myLeetCode/blob/main/921.cpp"
+  },
+  {
+   "id": 1002,
+   "title": "Find Common Characters",
+   "slug": "find-common-characters",
+   "difficulty": "Easy",
+   "tags": [
+    "Array",
+    "Hash Table",
+    "String"
+   ],
+   "code": "https://github.com/partner0487/myLeetCode/blob/main/1002.cpp"
+  },
+  {
+   "id": 1111,
+   "title": "Maximum Nesting Depth of Two Valid Parentheses Strings",
+   "slug": "maximum-nesting-depth-of-two-valid-parentheses-strings",
+   "difficulty": "Medium",
+   "tags": [
+    "String",
+    "Stack",
+    "Bracket Sequences"
+   ],
+   "code": "https://github.com/partner0487/myLeetCode/blob/main/1111.cpp"
+  },
+  {
+   "id": 1140,
+   "title": "Stone Game II",
+   "slug": "stone-game-ii",
+   "difficulty": "Medium",
+   "tags": [
+    "Array",
+    "Math",
+    "Dynamic Programming",
+    "Minimax",
+    "Prefix Sum",
+    "Game Theory",
+    "Zero-Sum Game"
+   ],
+   "code": "https://github.com/partner0487/myLeetCode/blob/main/1140.cpp"
+  },
+  {
+   "id": 1190,
+   "title": "Reverse Substrings Between Each Pair of Parentheses",
+   "slug": "reverse-substrings-between-each-pair-of-parentheses",
+   "difficulty": "Medium",
+   "tags": [
+    "String",
+    "Stack",
+    "Bracket Sequences"
+   ],
+   "code": "https://github.com/partner0487/myLeetCode/blob/main/1190.cpp"
+  },
+  {
+   "id": 1288,
+   "title": "Remove Covered Intervals",
+   "slug": "remove-covered-intervals",
+   "difficulty": "Medium",
+   "tags": [
+    "Array",
+    "Sorting"
+   ],
+   "code": "https://github.com/partner0487/myLeetCode/blob/main/1288.cpp"
+  },
+  {
+   "id": 1304,
+   "title": "Find N Unique Integers Sum up to Zero",
+   "slug": "find-n-unique-integers-sum-up-to-zero",
+   "difficulty": "Easy",
+   "tags": [
+    "Array",
+    "Math"
+   ],
+   "code": "https://github.com/partner0487/myLeetCode/blob/main/1304.cpp"
+  },
+  {
+   "id": 1337,
+   "title": "The K Weakest Rows in a Matrix",
+   "slug": "the-k-weakest-rows-in-a-matrix",
+   "difficulty": "Easy",
+   "tags": [
+    "Array",
+    "Binary Search",
+    "Sorting",
+    "Heap (Priority Queue)",
+    "Matrix"
+   ],
+   "code": "https://github.com/partner0487/myLeetCode/blob/main/1337.cpp"
+  },
+  {
+   "id": 1358,
+   "title": "Number of Substrings Containing All Three Characters",
+   "slug": "number-of-substrings-containing-all-three-characters",
+   "difficulty": "Medium",
+   "tags": [
+    "Hash Table",
+    "String",
+    "Sliding Window"
+   ],
+   "code": "https://github.com/partner0487/myLeetCode/blob/main/1358.cpp"
+  },
+  {
+   "id": 1386,
+   "title": "Cinema Seat Allocation",
+   "slug": "cinema-seat-allocation",
+   "difficulty": "Medium",
+   "tags": [
+    "Array",
+    "Hash Table",
+    "Greedy",
+    "Bit Manipulation"
+   ],
+   "code": "https://github.com/partner0487/myLeetCode/blob/main/1386.cpp"
+  },
+  {
+   "id": 1401,
+   "title": "Circle and Rectangle Overlapping",
+   "slug": "circle-and-rectangle-overlapping",
+   "difficulty": "Medium",
+   "tags": [
+    "Math",
+    "Geometry"
+   ],
+   "code": "https://github.com/partner0487/myLeetCode/blob/main/1401.cpp"
+  },
+  {
+   "id": 1477,
+   "title": "Find Two Non-overlapping Sub-arrays Each With Target Sum",
+   "slug": "find-two-non-overlapping-sub-arrays-each-with-target-sum",
+   "difficulty": "Medium",
+   "tags": [
+    "Array",
+    "Hash Table",
+    "Binary Search",
+    "Dynamic Programming",
+    "Sliding Window"
+   ],
+   "code": "https://github.com/partner0487/myLeetCode/blob/main/1477.cpp"
+  },
+  {
+   "id": 1541,
+   "title": "Minimum Insertions to Balance a Parentheses String",
+   "slug": "minimum-insertions-to-balance-a-parentheses-string",
+   "difficulty": "Medium",
+   "tags": [
+    "String",
+    "Stack",
+    "Greedy",
+    "Bracket Sequences"
+   ],
+   "code": "https://github.com/partner0487/myLeetCode/blob/main/1541.cpp"
+  },
+  {
+   "id": 1590,
+   "title": "Make Sum Divisible by P",
+   "slug": "make-sum-divisible-by-p",
+   "difficulty": "Medium",
+   "tags": [
+    "Array",
+    "Hash Table",
+    "Prefix Sum"
+   ],
+   "code": "https://github.com/partner0487/myLeetCode/blob/main/1590.cpp"
+  },
+  {
+   "id": 1614,
+   "title": "Maximum Nesting Depth of the Parentheses",
+   "slug": "maximum-nesting-depth-of-the-parentheses",
+   "difficulty": "Easy",
+   "tags": [
+    "String",
+    "Stack",
+    "Bracket Sequences"
+   ],
+   "code": "https://github.com/partner0487/myLeetCode/blob/main/1614.cpp"
+  },
+  {
+   "id": 1927,
+   "title": "Sum Game",
+   "slug": "sum-game",
+   "difficulty": "Medium",
+   "tags": [
+    "Math",
+    "String",
+    "Greedy",
+    "Game Theory"
+   ],
+   "code": "https://github.com/partner0487/myLeetCode/blob/main/1927.cpp"
+  },
+  {
+   "id": 1967,
+   "title": "Number of Strings That Appear as Substrings in Word",
+   "slug": "number-of-strings-that-appear-as-substrings-in-word",
+   "difficulty": "Easy",
+   "tags": [
+    "Array",
+    "String"
+   ],
+   "code": "https://github.com/partner0487/myLeetCode/blob/main/1967.cpp"
+  },
+  {
+   "id": 2029,
+   "title": "Stone Game IX",
+   "slug": "stone-game-ix",
+   "difficulty": "Medium",
+   "tags": [
+    "Array",
+    "Math",
+    "Greedy",
+    "Minimax",
+    "Counting",
+    "Game Theory",
+    "Nim Game",
+    "Zero-Sum Game"
+   ],
+   "code": "https://github.com/partner0487/myLeetCode/blob/main/2029.cpp"
+  },
+  {
+   "id": 2058,
+   "title": "Find the Minimum and Maximum Number of Nodes Between Critical Points",
+   "slug": "find-the-minimum-and-maximum-number-of-nodes-between-critical-points",
+   "difficulty": "Medium",
+   "tags": [
+    "Linked List"
+   ],
+   "code": "https://github.com/partner0487/myLeetCode/blob/main/2058.cpp"
+  },
+  {
+   "id": 2095,
+   "title": "Delete the Middle Node of a Linked List",
+   "slug": "delete-the-middle-node-of-a-linked-list",
+   "difficulty": "Medium",
+   "tags": [
+    "Linked List",
+    "Two Pointers"
+   ],
+   "code": "https://github.com/partner0487/myLeetCode/blob/main/2095.cpp"
+  },
+  {
+   "id": 2144,
+   "title": "Minimum Cost of Buying Candies With Discount",
+   "slug": "minimum-cost-of-buying-candies-with-discount",
+   "difficulty": "Easy",
+   "tags": [
+    "Array",
+    "Greedy",
+    "Sorting"
+   ],
+   "code": "https://github.com/partner0487/myLeetCode/blob/main/2144.cpp"
+  },
+  {
+   "id": 2196,
+   "title": "Create Binary Tree From Descriptions",
+   "slug": "create-binary-tree-from-descriptions",
+   "difficulty": "Medium",
+   "tags": [
+    "Array",
+    "Hash Table",
+    "Tree",
+    "Binary Tree"
+   ],
+   "code": "https://github.com/partner0487/myLeetCode/blob/main/2196.cpp"
+  },
+  {
+   "id": 2265,
+   "title": "Count Nodes Equal to Average of Subtree",
+   "slug": "count-nodes-equal-to-average-of-subtree",
+   "difficulty": "Medium",
+   "tags": [
+    "Tree",
+    "Depth-First Search",
+    "Binary Tree"
+   ],
+   "code": "https://github.com/partner0487/myLeetCode/blob/main/2265.cpp"
+  },
+  {
+   "id": 2492,
+   "title": "Minimum Score of a Path Between Two Cities",
+   "slug": "minimum-score-of-a-path-between-two-cities",
+   "difficulty": "Medium",
+   "tags": [
+    "Depth-First Search",
+    "Breadth-First Search",
+    "Union-Find",
+    "Graph Theory"
+   ],
+   "code": "https://github.com/partner0487/myLeetCode/blob/main/2492.cpp"
+  },
+  {
+   "id": 2574,
+   "title": "Left and Right Sum Differences",
+   "slug": "left-and-right-sum-differences",
+   "difficulty": "Easy",
+   "tags": [
+    "Array",
+    "Prefix Sum"
+   ],
+   "code": "https://github.com/partner0487/myLeetCode/blob/main/2574.cpp"
+  },
+  {
+   "id": 2812,
+   "title": "Find the Safest Path in a Grid",
+   "slug": "find-the-safest-path-in-a-grid",
+   "difficulty": "Medium",
+   "tags": [
+    "Array",
+    "Binary Search",
+    "Breadth-First Search",
+    "Union-Find",
+    "Heap (Priority Queue)",
+    "Matrix"
+   ],
+   "code": "https://github.com/partner0487/myLeetCode/blob/main/2812.cpp"
+  },
+  {
+   "id": 2904,
+   "title": "Shortest and Lexicographically Smallest Beautiful String",
+   "slug": "shortest-and-lexicographically-smallest-beautiful-string",
+   "difficulty": "Medium",
+   "tags": [
+    "String",
+    "Sliding Window"
+   ],
+   "code": "https://github.com/partner0487/myLeetCode/blob/main/2904.cpp"
+  },
+  {
+   "id": 2913,
+   "title": "Subarrays Distinct Element Sum of Squares I",
+   "slug": "subarrays-distinct-element-sum-of-squares-i",
+   "difficulty": "Easy",
+   "tags": [
+    "Array",
+    "Hash Table",
+    "Binary Indexed Tree",
+    "Segment Tree"
+   ],
+   "code": "https://github.com/partner0487/myLeetCode/blob/main/2913.cpp"
+  },
+  {
+   "id": 2958,
+   "title": "Length of Longest Subarray With at Most K Frequency",
+   "slug": "length-of-longest-subarray-with-at-most-k-frequency",
+   "difficulty": "Medium",
+   "tags": [
+    "Array",
+    "Hash Table",
+    "Sliding Window"
+   ],
+   "code": "https://github.com/partner0487/myLeetCode/blob/main/2958.cpp"
+  },
+  {
+   "id": 2996,
+   "title": "Smallest Missing Integer Greater Than Sequential Prefix Sum",
+   "slug": "smallest-missing-integer-greater-than-sequential-prefix-sum",
+   "difficulty": "Easy",
+   "tags": [
+    "Array",
+    "Hash Table",
+    "Sorting"
+   ],
+   "code": "https://github.com/partner0487/myLeetCode/blob/main/2996.cpp"
+  },
+  {
+   "id": 3005,
+   "title": "Count Elements With Maximum Frequency",
+   "slug": "count-elements-with-maximum-frequency",
+   "difficulty": "Easy",
+   "tags": [
+    "Array",
+    "Hash Table",
+    "Counting"
+   ],
+   "code": "https://github.com/partner0487/myLeetCode/blob/main/3005.cpp"
+  },
+  {
+   "id": 3014,
+   "title": "Minimum Number of Pushes to Type Word I",
+   "slug": "minimum-number-of-pushes-to-type-word-i",
+   "difficulty": "Easy",
+   "tags": [
+    "Math",
+    "String",
+    "Greedy"
+   ],
+   "code": "https://github.com/partner0487/myLeetCode/blob/main/3014.cpp"
+  },
+  {
+   "id": 3016,
+   "title": "Minimum Number of Pushes to Type Word II",
+   "slug": "minimum-number-of-pushes-to-type-word-ii",
+   "difficulty": "Medium",
+   "tags": [
+    "Hash Table",
+    "String",
+    "Greedy",
+    "Sorting",
+    "Counting"
+   ],
+   "code": "https://github.com/partner0487/myLeetCode/blob/main/3016.cpp"
+  },
+  {
+   "id": 3069,
+   "title": "Distribute Elements Into Two Arrays I",
+   "slug": "distribute-elements-into-two-arrays-i",
+   "difficulty": "Easy",
+   "tags": [
+    "Array",
+    "Two Pointers",
+    "Simulation"
+   ],
+   "code": "https://github.com/partner0487/myLeetCode/blob/main/3069.cpp"
+  },
+  {
+   "id": 3090,
+   "title": "Maximum Length Substring With Two Occurrences",
+   "slug": "maximum-length-substring-with-two-occurrences",
+   "difficulty": "Easy",
+   "tags": [
+    "Hash Table",
+    "String",
+    "Sliding Window"
+   ],
+   "code": "https://github.com/partner0487/myLeetCode/blob/main/3090.cpp"
+  },
+  {
+   "id": 3286,
+   "title": "Find a Safe Walk Through a Grid",
+   "slug": "find-a-safe-walk-through-a-grid",
+   "difficulty": "Medium",
+   "tags": [
+    "Array",
+    "Breadth-First Search",
+    "Graph Theory",
+    "Heap (Priority Queue)",
+    "Matrix",
+    "Shortest Path"
+   ],
+   "code": "https://github.com/partner0487/myLeetCode/blob/main/3286.cpp"
+  },
+  {
+   "id": 3446,
+   "title": "Sort Matrix by Diagonals",
+   "slug": "sort-matrix-by-diagonals",
+   "difficulty": "Medium",
+   "tags": [
+    "Array",
+    "Sorting",
+    "Matrix"
+   ],
+   "code": "https://github.com/partner0487/myLeetCode/blob/main/3446.cpp"
+  },
+  {
+   "id": 3498,
+   "title": "Reverse Degree of a String",
+   "slug": "reverse-degree-of-a-string",
+   "difficulty": "Easy",
+   "tags": [
+    "String",
+    "Simulation"
+   ],
+   "code": "https://github.com/partner0487/myLeetCode/blob/main/3498.cpp"
+  },
+  {
+   "id": 3524,
+   "title": "Find X Value of Array I",
+   "slug": "find-x-value-of-array-i",
+   "difficulty": "Medium",
+   "tags": [
+    "Array",
+    "Math",
+    "Dynamic Programming"
+   ],
+   "code": "https://github.com/partner0487/myLeetCode/blob/main/3524.cpp"
+  },
+  {
+   "id": 3550,
+   "title": "Smallest Index With Digit Sum Equal to Index",
+   "slug": "smallest-index-with-digit-sum-equal-to-index",
+   "difficulty": "Easy",
+   "tags": [
+    "Array",
+    "Math"
+   ],
+   "code": "https://github.com/partner0487/myLeetCode/blob/main/3550.cpp"
+  },
+  {
+   "id": 3558,
+   "title": "Number of Ways to Assign Edge Weights I",
+   "slug": "number-of-ways-to-assign-edge-weights-i",
+   "difficulty": "Medium",
+   "tags": [
+    "Math",
+    "Tree",
+    "Depth-First Search"
+   ],
+   "code": "https://github.com/partner0487/myLeetCode/blob/main/3558.cpp"
+  },
+  {
+   "id": 3568,
+   "title": "Minimum Moves to Clean the Classroom",
+   "slug": "minimum-moves-to-clean-the-classroom",
+   "difficulty": "Medium",
+   "tags": [
+    "Array",
+    "Hash Table",
+    "Bit Manipulation",
+    "Breadth-First Search",
+    "Matrix"
+   ],
+   "code": "https://github.com/partner0487/myLeetCode/blob/main/3568.cpp"
+  },
+  {
+   "id": 3612,
+   "title": "Process String with Special Operations I",
+   "slug": "process-string-with-special-operations-i",
+   "difficulty": "Medium",
+   "tags": [
+    "String",
+    "Simulation"
+   ],
+   "code": "https://github.com/partner0487/myLeetCode/blob/main/3612.cpp"
+  },
+  {
+   "id": 3622,
+   "title": "Check Divisibility by Digit Sum and Product",
+   "slug": "check-divisibility-by-digit-sum-and-product",
+   "difficulty": "Easy",
+   "tags": [
+    "Math"
+   ],
+   "code": "https://github.com/partner0487/myLeetCode/blob/main/3622.cpp"
+  },
+  {
+   "id": 3702,
+   "title": "Longest Subsequence With Non-Zero Bitwise XOR",
+   "slug": "longest-subsequence-with-non-zero-bitwise-xor",
+   "difficulty": "Medium",
+   "tags": [
+    "Array",
+    "Bit Manipulation"
+   ],
+   "code": "https://github.com/partner0487/myLeetCode/blob/main/3702.cpp"
+  },
+  {
+   "id": 3718,
+   "title": "Smallest Missing Multiple of K",
+   "slug": "smallest-missing-multiple-of-k",
+   "difficulty": "Easy",
+   "tags": [
+    "Array",
+    "Hash Table"
+   ],
+   "code": "https://github.com/partner0487/myLeetCode/blob/main/3718.cpp"
+  },
+  {
+   "id": 3720,
+   "title": "Lexicographically Smallest Permutation Greater Than Target",
+   "slug": "lexicographically-smallest-permutation-greater-than-target",
+   "difficulty": "Medium",
+   "tags": [
+    "Hash Table",
+    "String",
+    "Greedy",
+    "Counting",
+    "Enumeration"
+   ],
+   "code": "https://github.com/partner0487/myLeetCode/blob/main/3720.cpp"
+  },
+  {
+   "id": 3723,
+   "title": "Maximize Sum of Squares of Digits",
+   "slug": "maximize-sum-of-squares-of-digits",
+   "difficulty": "Medium",
+   "tags": [
+    "Math",
+    "Greedy"
+   ],
+   "code": "https://github.com/partner0487/myLeetCode/blob/main/3723.cpp"
+  },
+  {
+   "id": 3731,
+   "title": "Find Missing Elements",
+   "slug": "find-missing-elements",
+   "difficulty": "Easy",
+   "tags": [
+    "Array",
+    "Hash Table",
+    "Sorting"
+   ],
+   "code": "https://github.com/partner0487/myLeetCode/blob/main/3731.cpp"
+  },
+  {
+   "id": 3741,
+   "title": "Minimum Distance Between Three Equal Elements II",
+   "slug": "minimum-distance-between-three-equal-elements-ii",
+   "difficulty": "Medium",
+   "tags": [
+    "Array",
+    "Hash Table"
+   ],
+   "code": "https://github.com/partner0487/myLeetCode/blob/main/3741.cpp"
+  },
+  {
+   "id": 3870,
+   "title": "Count Commas in Range",
+   "slug": "count-commas-in-range",
+   "difficulty": "Easy",
+   "tags": [
+    "Math"
+   ],
+   "code": "https://github.com/partner0487/myLeetCode/blob/main/3870.cpp"
+  },
+  {
+   "id": 3871,
+   "title": "Count Commas in Range II",
+   "slug": "count-commas-in-range-ii",
+   "difficulty": "Medium",
+   "tags": [
+    "Math"
+   ],
+   "code": "https://github.com/partner0487/myLeetCode/blob/main/3871.cpp"
+  },
+  {
+   "id": 3875,
+   "title": "Construct Uniform Parity Array I",
+   "slug": "construct-uniform-parity-array-i",
+   "difficulty": "Easy",
+   "tags": [
+    "Array",
+    "Math"
+   ],
+   "code": "https://github.com/partner0487/myLeetCode/blob/main/3875.cpp"
+  },
+  {
+   "id": 3876,
+   "title": "Construct Uniform Parity Array II",
+   "slug": "construct-uniform-parity-array-ii",
+   "difficulty": "Medium",
+   "tags": [
+    "Array",
+    "Math"
+   ],
+   "code": "https://github.com/partner0487/myLeetCode/blob/main/3876.cpp"
+  },
+  {
+   "id": 3903,
+   "title": "Smallest Stable Index I",
+   "slug": "smallest-stable-index-i",
+   "difficulty": "Easy",
+   "tags": [
+    "Array",
+    "Prefix Sum"
+   ],
+   "code": "https://github.com/partner0487/myLeetCode/blob/main/3903.cpp"
+  },
+  {
+   "id": 3904,
+   "title": "Smallest Stable Index II",
+   "slug": "smallest-stable-index-ii",
+   "difficulty": "Medium",
+   "tags": [
+    "Array",
+    "Prefix Sum"
+   ],
+   "code": "https://github.com/partner0487/myLeetCode/blob/main/3904.cpp"
+  }
+ ]
+}

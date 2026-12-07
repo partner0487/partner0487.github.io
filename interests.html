@@ -30,6 +30,7 @@
   <link rel="stylesheet" href="css/index.css" media="screen">
   <link rel="stylesheet" href="css/site.css" media="screen">
   <link rel="stylesheet" href="css/gamer.css" media="screen">
+  <link rel="stylesheet" href="css/leetcode.css" media="screen">
   <link rel="stylesheet" href="css/anime.css" media="screen">
   <link rel="stylesheet" href="css/dark.css">
   <link rel="stylesheet" href="css/reveal.css" media="screen">
@@ -38,6 +39,7 @@
   <script src="js/site.js" defer></script>
   <script src="js/reveal.js" defer></script>
   <script src="js/gamer.js" defer></script>
+  <script src="js/leetcode.js" defer></script>
   <script src="js/anime.js" defer></script>
   <!-- 全站只用 Noto Sans TC（英文字也是），關於頁的 RPG 面板另外載入像素字型 DotGothic16 -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -144,6 +146,56 @@
 
       <!-- 動態背景影片容器 -->
       <video id="background-video" autoplay muted loop class="background-video"></video>
+    </div>
+  </section>
+  <!-- LeetCode：內容由 js/leetcode.js 讀 data/leetcode.json 產生（scripts/leetcode.py 每天更新） -->
+  <section class="lc-section" id="leetcode" aria-labelledby="lc-title">
+    <div class="lc-label">
+      <div class="line1" id="lc-title">我的 LeetCode</div>
+    </div>
+    <div class="lc-inner">
+      <div class="lc-card">
+        <h3>解題數</h3>
+        <div class="lc-ring-wrap">
+          <div class="lc-ring"></div>
+          <ul class="lc-legend"></ul>
+        </div>
+      </div>
+      <div class="lc-card">
+        <h3>統計</h3>
+        <div class="lc-stats"></div>
+        <a class="lc-profile-link" href="https://leetcode.com/" target="_blank" rel="noopener">LeetCode 個人頁 →</a>
+      </div>
+      <div class="lc-card lc-wide">
+        <h3>提交紀錄</h3>
+        <div class="lc-heat-scroll">
+          <div class="lc-heat"></div>
+        </div>
+        <div class="lc-heat-foot">
+          <span class="lc-heat-total"></span>
+          <span class="lc-heat-legend">少 <i></i><i data-l="1"></i><i data-l="2"></i><i data-l="3"></i><i data-l="4"></i> 多</span>
+        </div>
+      </div>
+      <div class="lc-card lc-wide">
+        <h3>最常解的標籤</h3>
+        <div class="lc-tags"></div>
+      </div>
+      <div class="lc-card lc-wide lc-problems">
+        <h3>題目</h3>
+        <div class="lc-filters">
+          <button type="button" class="lc-chip" data-diff="all">全部</button>
+          <button type="button" class="lc-chip" data-diff="Easy">簡單</button>
+          <button type="button" class="lc-chip" data-diff="Medium">中等</button>
+          <button type="button" class="lc-chip" data-diff="Hard">困難</button>
+          <select class="lc-tag-select" aria-label="標籤">
+            <option value="">所有標籤</option>
+          </select>
+          <input type="search" class="lc-search" placeholder="搜尋題號、題名…" aria-label="搜尋題目">
+          <span class="lc-count"></span>
+        </div>
+        <ul class="lc-list"></ul>
+        <button type="button" class="lc-more" hidden></button>
+      </div>
     </div>
   </section>
   <section class="u-align-center u-section-3" >

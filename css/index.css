@@ -3,116 +3,23 @@
 .school-info {display: flex;
   align-items: center;
   gap: 1rem;}
+/* 首頁開場的位置（照片、標題、圖示列）都在 polish.css 用 grid 排，這裡只留社群圖示的格子 */
 .u-section-1 {background-image: none;}
-.u-section-1 .u-sheet-1 {min-height: 864px;}
-.u-section-1 .u-image-1 {width: 50%;
-  height: 734px;
-  margin: 66px 0 0 auto;}
-.u-section-1 .u-group-1 {width: 527px;
-  min-height: 212px;
-  height: auto;
-  margin: -709px auto 0 0;}
-.u-section-1 .u-container-layout-1 {padding-bottom: 0;}
-.u-section-1 .u-text-1 {text-shadow: 2px 2px 8px rgba(0,0,0,0.4);
-  margin: 0;}
-.u-section-1 .u-list-1 {width: 540px;
-  margin: 25px auto 60px 20px;}
 .u-section-1 .u-repeater-1 {grid-auto-columns: calc(100% / 6 - 4.2px);
   grid-template-columns: repeat(6, calc(100% / 6 - 4.2px));
   grid-gap: 5px;}
 /* 窄的時候格子比 71px 小，圖示跟著縮 */
-.u-section-1 .u-repeater-1 .u-image {max-width: 100%;
+.u-section-1 .u-repeater-1 .u-image {width: 71px;
+  max-width: 100%;
   height: auto;
-  aspect-ratio: 1;}
-.u-section-1 .u-container-layout-2 {padding: 10px;}
-.u-section-1 .u-image-2 {width: 71px;
-  height: 71px;
+  aspect-ratio: 1;
   margin: 0 auto 0 0;}
-.u-section-1 .u-container-layout-3 {padding: 10px;}
-.u-section-1 .u-image-3 {width: 71px;
-  height: 71px;
-  margin: 0 auto 0 0;}
-.u-section-1 .u-container-layout-4 {padding: 10px;}
-.u-section-1 .u-image-4 {width: 71px;
-  height: 71px;
-  margin: 0 auto 0 0;}
-.u-section-1 .u-container-layout-6 {padding: 10px;}
-.u-section-1 .u-image-6 {width: 71px;
-  height: 71px;
-  margin: 0 auto 0 0;}
-.u-section-1 .u-container-layout-8 {padding: 10px;}
-.u-section-1 .u-image-8 {width: 71px;
-  height: 71px;
-  margin: 0 auto 0 0;}
-.u-section-1 .u-container-layout-9 {padding: 10px;}
-.u-section-1 .u-image-9 {width: 71px;
-  height: 71px;
-  margin: 0 auto 0 0;}
-@media (max-width: 1199px) {
-  .u-section-1 .u-group-1 {height: auto;}
-}
+.u-section-1 .u-repeater-1 .u-container-layout {padding: 10px;}
 @media (max-width: 991px) {
-  .u-section-1 .u-sheet-1 {min-height: 587px;}
-  .u-section-1 .u-image-1 {width: 309px;
-    height: 455px;
-    margin-top: 60px;}
-  .u-section-1 .u-group-1 {width: 483px;
-    min-height: 218px;
-    margin-top: -430px;}
-  .u-section-1 .u-container-layout-1 {padding-bottom: 30px;
-    padding-top: 30px;}
-  .u-section-1 .u-text-1 {width: auto;
-    margin-right: 116px;}
-  .u-section-1 .u-list-1 {width: 370px;} /* 再寬會壓到右邊的照片 */
-  .u-section-1 .u-repeater-1 .u-container-layout {padding-left: 4px;
-    padding-right: 4px;}
-  .u-section-1 .u-container-layout-2 {padding-bottom: 0;}
-  .u-section-1 .u-container-layout-3 {padding-bottom: 0;}
-  .u-section-1 .u-container-layout-4 {padding-bottom: 0;}
-  .u-section-1 .u-container-layout-6 {padding-bottom: 0;}
-  .u-section-1 .u-container-layout-8 {padding-bottom: 0;}
-  .u-section-1 .u-container-layout-9 {padding-bottom: 0;}
-}
-@media (max-width: 767px) {
-  .u-section-1 .u-sheet-1 {min-height: 909px;}
-  .u-section-1 .u-image-1 {margin-top: 232px;
-    margin-right: initial;
-    margin-left: initial;
-    width: auto;}
-  .u-section-1 .u-group-1 {margin-top: -673px;
-    margin-right: initial;
-    margin-left: initial;
-    width: auto;}
-  .u-section-1 .u-list-1 {width: 512px;
-    margin: 481px 0 26px auto;}
+  .u-section-1 .u-repeater-1 .u-container-layout {padding: 10px 4px 0;}
 }
 @media (max-width: 575px) {
-  .u-section-1 .u-sheet-1 {min-height: 865px;}
-  .u-section-1 .u-image-1 {margin-top: 144px;
-    width: auto;
-    margin-right: initial;
-    margin-left: initial;}
-  .u-section-1 .u-group-1 {min-height: 136px;
-    margin-top: -599px;
-    width: auto;
-    margin-right: initial;
-    margin-left: initial;}
-  .u-section-1 .u-container-layout-1 {padding-left: 0;
-    padding-right: 0;
-    padding-bottom: 0;}
-  .u-section-1 .u-text-1 {margin-right: 0;}
-  .u-section-1 .u-list-1 {margin-top: 496px;
-    margin-right: initial;
-    margin-left: initial;
-    width: auto;}
-  .u-section-1 .u-repeater-1 .u-container-layout {padding-left: 4px;
-    padding-right: 4px;}
-  .u-section-1 .u-container-layout-2 {padding-top: 0;}
-  .u-section-1 .u-container-layout-3 {padding-top: 0;}
-  .u-section-1 .u-container-layout-4 {padding-top: 0;}
-  .u-section-1 .u-container-layout-6 {padding-top: 0;}
-  .u-section-1 .u-container-layout-8 {padding-top: 0;}
-  .u-section-1 .u-container-layout-9 {padding-top: 0;}
+  .u-section-1 .u-repeater-1 .u-container-layout {padding: 0 4px;}
 }
 .u-section-2 .u-sheet-1 {min-height: 400px;}
 .u-section-2 .u-layout-wrap-1 {margin-top: 60px;
@@ -213,8 +120,8 @@
   .u-section-2 .u-image-1 {min-height: 311px;}
   .u-section-2 .u-layout-cell-2 {min-height: 217px;}
 }
+/* 學歷（about.html #sec-6049）和研究方向共用 .u-section-3；每間學校卡片裡面的排版在 polish.css */
 .u-section-3 {background-image: none;}
-.u-section-3 .u-sheet-1 {min-height: 1496px;}
 .u-section-3 .u-text-1 {font-size: 3.75rem;
   font-weight: 700;
   text-transform: none;
@@ -225,87 +132,11 @@
   margin: 34px auto 0;}
 .u-section-3 .u-list-1 {width: 867px;
   margin: 60px auto;}
-.u-section-3 .u-repeater-1 {grid-template-columns: repeat(1, 100%);
-  min-height: 1041px;
-  grid-gap: 0px;}
-.u-section-3 .u-container-layout-1 {padding: 27px 0;}
-.u-section-3 .u-text-2 {font-weight: 700;
-  margin: 3px auto 0 0;}
-.u-section-3 .u-text-3 {font-size: 1rem;
-  margin: 16px 632px 0 0;}
-.u-section-3 .u-group-1 {width: 598px;
-  min-height: 260px;
-  height: auto;
-  margin: -68px 0 0 auto;}
-.u-section-3 .u-container-layout-2 {padding: 0 30px 30px;}
-.u-section-3 .u-text-4 {font-weight: 700;
-  margin: 0;}
-.u-section-3 .u-text-5 {line-height: 1.8;
-  font-size: 1rem;
-  margin: 20px 0 0;}
-.u-section-3 .u-btn-1 {background-image: none;
-  border-style: none;
-  font-size: 1.125rem;
-  font-weight: 700;
-  letter-spacing: 1px;
-  margin: 19px auto 0 0;
-  padding: 0;}
-.u-section-3 .u-icon-1 {color: rgb(71, 138, 201) !important;}
-.u-section-3 .u-container-layout-3 {padding: 27px 0;}
-.u-section-3 .u-text-6 {font-weight: 700;
-  margin: 3px auto 0 0;}
-.u-section-3 .u-text-7 {font-size: 1rem;
-  margin: 16px 632px 0 0;}
-.u-section-3 .u-group-2 {width: 598px;
-  min-height: 294px;
-  height: auto;
-  margin: -68px 0 0 auto;}
-.u-section-3 .u-container-layout-4 {padding: 0 30px 30px;}
-.u-section-3 .u-text-8 {font-weight: 700;
-  margin: 0;}
-.u-section-3 .u-text-9 {line-height: 1.8;
-  font-size: 1rem;
-  margin: 20px 0 0;}
-.u-section-3 .u-btn-2 {background-image: none;
-  border-style: none;
-  font-size: 1.125rem;
-  font-weight: 700;
-  letter-spacing: 1px;
-  margin: 19px auto 0 0;
-  padding: 0;}
-.u-section-3 .u-icon-2 {color: rgb(71, 138, 201) !important;}
-.u-section-3 .u-container-layout-5 {padding: 27px 0;}
-.u-section-3 .u-text-10 {font-weight: 700;
-  margin: 3px auto 0 0;}
-.u-section-3 .u-text-11 {font-size: 1rem;
-  margin: 16px 632px 0 0;}
-.u-section-3 .u-group-3 {width: 598px;
-  min-height: 260px;
-  height: auto;
-  margin: -68px 0 0 auto;}
-.u-section-3 .u-container-layout-6 {padding: 0 30px 30px;}
-.u-section-3 .u-text-12 {font-weight: 700;
-  margin: 0;}
-.u-section-3 .u-text-13 {line-height: 1.8;
-  font-size: 1rem;
-  margin: 20px 0 0;}
-.u-section-3 .u-btn-3 {background-image: none;
-  border-style: none;
-  font-size: 1.125rem;
-  font-weight: 700;
-  letter-spacing: 1px;
-  margin: 19px auto 0 0;
-  padding: 0;}
-.u-section-3 .u-icon-3 {color: rgb(71, 138, 201) !important;}
+.u-section-3 .u-repeater-1 {grid-template-columns: 100%;}
 @media (max-width: 1199px) {
-  .u-section-3 .u-sheet-1 {min-height: 1461px;}
   .u-section-3 .u-line-1 {height: 3px;}
   .u-section-3 .u-list-1 {height: auto;
     min-height: 696px;}
-  .u-section-3 .u-repeater-1 {grid-template-columns: 100%;}
-  .u-section-3 .u-group-1 {height: auto;}
-  .u-section-3 .u-group-2 {height: auto;}
-  .u-section-3 .u-group-3 {height: auto;}
 }
 @media (max-width: 991px) {
   .u-section-3 .u-text-1 {width: auto;
@@ -317,62 +148,14 @@
   .u-section-3 .u-list-1 {width: 720px;
     margin-left: 0;
     margin-right: 0;}
-  .u-section-3 .u-container-layout-1 {padding-top: 24px;
-    padding-bottom: 24px;}
-  .u-section-3 .u-text-2 {margin-right: 509px;}
-  .u-section-3 .u-text-3 {margin-right: 485px;}
-  .u-section-3 .u-group-1 {width: 449px;
-    min-height: 285px;}
-  .u-section-3 .u-container-layout-2 {padding-bottom: 0;}
-  .u-section-3 .u-container-layout-3 {padding-top: 24px;
-    padding-bottom: 24px;}
-  .u-section-3 .u-text-7 {margin-right: 485px;}
-  .u-section-3 .u-group-2 {width: 449px;
-    min-height: 285px;}
-  .u-section-3 .u-container-layout-4 {padding-bottom: 0;}
-  .u-section-3 .u-container-layout-5 {padding-top: 24px;
-    padding-bottom: 24px;}
-  .u-section-3 .u-text-11 {margin-right: 485px;}
-  .u-section-3 .u-group-3 {width: 449px;
-    min-height: 285px;}
-  .u-section-3 .u-container-layout-6 {padding-bottom: 0;}
 }
 @media (max-width: 767px) {
   .u-section-3 .u-text-1 {margin-left: 0;
     margin-right: 0;}
   .u-section-3 .u-line-1 {width: 540px;}
   .u-section-3 .u-list-1 {width: 540px;}
-  .u-section-3 .u-text-2 {margin-right: 329px;}
-  .u-section-3 .u-text-3 {margin-right: 305px;}
-  .u-section-3 .u-group-1 {width: 520px;
-    min-height: 280px;
-    margin-top: 20px;
-    margin-right: auto;
-    margin-left: 0;}
-  .u-section-3 .u-container-layout-2 {padding-top: 20px;
-    padding-right: 10px;
-    padding-left: 0;}
-  .u-section-3 .u-text-7 {margin-right: 305px;}
-  .u-section-3 .u-group-2 {width: 520px;
-    min-height: 280px;
-    margin-top: 20px;
-    margin-right: auto;
-    margin-left: 0;}
-  .u-section-3 .u-container-layout-4 {padding-top: 20px;
-    padding-right: 10px;
-    padding-left: 0;}
-  .u-section-3 .u-text-11 {margin-right: 305px;}
-  .u-section-3 .u-group-3 {width: 520px;
-    min-height: 280px;
-    margin-top: 20px;
-    margin-right: auto;
-    margin-left: 0;}
-  .u-section-3 .u-container-layout-6 {padding-top: 20px;
-    padding-right: 10px;
-    padding-left: 0;}
 }
 @media (max-width: 575px) {
-  .u-section-3 .u-sheet-1 {min-height: 1679px;}
   .u-section-3 .u-text-1 {font-size: 2.25rem;
     margin-top: 50px;}
   .u-section-3 .u-line-1 {margin-right: initial;
@@ -383,15 +166,4 @@
     margin-right: initial;
     margin-left: initial;
     width: auto;}
-  .u-section-3 .u-repeater-1 {min-height: 1485px;}
-  .u-section-3 .u-text-2 {margin-right: 129px;}
-  .u-section-3 .u-text-3 {margin-right: 105px;}
-  .u-section-3 .u-group-1 {width: 340px;
-    margin-right: 105px;}
-  .u-section-3 .u-text-7 {margin-right: 105px;}
-  .u-section-3 .u-group-2 {width: 340px;
-    margin-right: 105px;}
-  .u-section-3 .u-text-11 {margin-right: 105px;}
-  .u-section-3 .u-group-3 {width: 340px;
-    margin-right: 105px;}
 }

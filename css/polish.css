@@ -116,12 +116,11 @@
 }
 
 #sec-1b52 .u-text-1 {
-  margin: 0 !important;
+  margin: 0;
   font-weight: 700;
   line-height: 1.1;
   letter-spacing: -0.02em;
   color: var(--text);
-  text-shadow: none;
 }
 
 #sec-1b52 .u-image-1 {
@@ -207,10 +206,6 @@
   #sec-1b52 .u-image-1 {
     height: 480px;
     min-height: 0;
-  }
-
-  #sec-1b52 .u-text-1 {
-    margin-right: 0 !important;
   }
 }
 
@@ -340,11 +335,9 @@
   align-self: start;
 }
 
-/* Nicepage 在 1199px 以下替學校名稱、年份加了 100~500px 的 margin-right（給舊的負 margin 排版用），
-   在 grid 裡會把格子擠到只剩一個字寬，名字變成直的 */
-#sec-6049 .u-list-item .school-info h5,
-#sec-6049 .u-list-item > .u-container-layout > p.u-text {
-  margin-right: 0 !important;
+#sec-6049 .u-list-item .school-info h5 {
+  margin: 3px 0 0;
+  font-weight: 700;
 }
 
 #sec-6049 .u-list-item > .u-container-layout > p.u-text {
@@ -372,18 +365,30 @@
 }
 
 #sec-6049 .u-list-item .u-group h5 {
-  margin-top: 0;
+  margin: 0;
   font-weight: 700;
 }
 
 #sec-6049 .u-list-item .u-group p {
-  margin-top: 10px;
+  margin: 10px 0 0;
+  font-size: 1rem;
   line-height: 1.85;
   color: color-mix(in srgb, var(--text) 82%, transparent);
 }
 
+/* 地圖連結：📍 + 地名 */
 #sec-6049 .u-list-item .u-btn {
-  margin-top: 14px;
+  margin: 14px auto 0 0;
+  padding: 0;
+  border-style: none;
+  background-image: none;
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+#sec-6049 .u-list-item .u-icon {
+  color: rgb(71, 138, 201) !important;
 }
 
 @media (max-width: 767px) {

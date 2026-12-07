@@ -35,7 +35,6 @@
 
 /* 研究方向沿用學歷的版型，但不需要學歷那麼高的最小高度 */
 .research-section .u-sheet-1 {
-  min-height: auto;
   padding-bottom: 40px;
 }
 
@@ -47,20 +46,13 @@
   line-height: 1.9;
 }
 
-/* 學歷：Nicepage 把高度寫死（1496px / 手機 1679px），學校數量變了就會多出一片空白，改成跟著內容長 */
+/* 學歷：高度跟著內容長 */
 #sec-6049 .u-sheet-1 {
-  min-height: auto;
   padding-bottom: 60px;
 }
 
 #sec-6049 .u-list-1 {
   margin-bottom: 0;
-}
-
-/* Nicepage 也把列表和每個學校的右半邊設了最小高度，第一間學校下面會空一大片 */
-#sec-6049 .u-repeater-1,
-#sec-6049 .u-group {
-  min-height: 0;
 }
 
 /* 學校 logo + 名字是連結：平常不要底線，滑過去名字才出現底線 */

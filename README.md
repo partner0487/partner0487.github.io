@@ -6,7 +6,7 @@
 
 一開始是用 Nicepage 模板搭出外框（2025/02），之後的區塊都是自己加的。2026/11 把 Nicepage 的 JS 和 CSS 拿掉，現在整個網站是純 HTML / CSS / JavaScript，沒有用框架。
 
-共用的設計參數（主色、圓角、陰影、動畫曲線）放在 [css/polish.css](css/polish.css)，每一頁最後載入，也負責蓋掉 Nicepage 留下的舊樣式：固定在上方的毛玻璃導覽列、首頁開場改用 grid 排版、區塊標題統一成粗體加一小段漸層線。全站字型只用 Noto Sans TC（英文字也是），只有 RPG 面板用像素字型 DotGothic16。
+共用的設計參數（主色、圓角、陰影、動畫曲線）放在 [css/polish.css](css/polish.css)，每一頁最後載入，固定在上方的毛玻璃導覽列、首頁開場和學歷卡片的 grid 排版、區塊標題統一成粗體加一小段漸層線都在這裡。2026/12 清過一次 Nicepage 留下的 CSS：三頁都沒用到的 selector 刪掉，首頁開場和學歷卡片原本靠負 margin、寫死寬高排版的規則也拿掉，改由 polish.css 負責。全站字型只用 Noto Sans TC（英文字也是），只有 RPG 面板用像素字型 DotGothic16。
 
 ## 各區塊做了什麼
 

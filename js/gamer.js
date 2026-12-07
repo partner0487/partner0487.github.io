@@ -108,6 +108,11 @@ function selectGame(game) {
     const data = contentData[game];
     if (!data || game === currentGame) return; // 點的是正在看的那款：什麼都不做
     currentGame = game;
+    videoItems.forEach((item) => {
+        const on = item.dataset.game === game;
+        item.classList.toggle('is-active', on);
+        item.setAttribute('aria-pressed', String(on));
+    });
     const clickId = ++currentClick;
     const videoUrl = `videos/games/${game}.mp4`;
     const detail = loadDetail(game); // 現在就開始載詳細圖

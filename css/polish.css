@@ -398,3 +398,119 @@
     margin-bottom: 16px;
   }
 }
+
+/* ---- 興趣頁：遊戲區 ---- */
+/* 還沒選遊戲（或換片中）時不要一整片白：主題色的柔和光暈 + 淡淡的點陣 */
+#sec-704a {
+  background:
+    radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--text) 10%, transparent) 1px, transparent 0) 0 0 / 22px 22px,
+    radial-gradient(60% 70% at 20% 30%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 70%),
+    radial-gradient(50% 60% at 85% 75%, color-mix(in srgb, var(--accent-2) 20%, transparent), transparent 70%),
+    var(--card);
+}
+
+#sec-704a .background-video {
+  background-color: transparent; /* 影片載好之前露出上面的底 */
+}
+
+/* 導覽列固定在上面了，這一區扣掉它的高度剛好一個畫面 */
+#sec-704a .container {
+  height: calc(100svh - var(--header-h));
+  min-height: 560px;
+}
+
+#sec-704a .product-card {
+  border-radius: 20px;
+  box-shadow: var(--shadow-md);
+}
+
+#sec-704a .product-title {
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+
+#sec-704a .product-subtitle {
+  font-size: 1.35rem !important;
+  font-weight: 500;
+  line-height: 1.6;
+  color: color-mix(in srgb, var(--text) 75%, transparent);
+}
+
+#sec-704a .product-subtitle span {
+  margin-top: 4px !important;
+}
+
+/* 還沒選遊戲時的提示：指向選單的方向（電腦在右邊、手機在下面） */
+#sec-704a .product-desc:not(.is-tag) {
+  align-self: center;
+  margin-top: 8px;
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  color: var(--accent);
+  font-weight: 500;
+}
+
+#sec-704a .product-desc:not(.is-tag)::after {
+  content: " →";
+}
+
+/* 選單：跟導覽列同一套毛玻璃 */
+#sec-704a .video-picker {
+  border-radius: 999px;
+  border: 1px solid var(--hairline);
+  background: var(--surface);
+  box-shadow: var(--shadow-md);
+}
+
+#sec-704a .video-item {
+  position: relative;
+  box-shadow: 0 0 0 2px var(--card);
+  transition: transform 0.25s var(--ease), box-shadow 0.25s;
+}
+
+/* 正在看的遊戲：外面一圈主題色 */
+#sec-704a .video-item.is-active {
+  box-shadow: 0 0 0 3px var(--card), 0 0 0 5px var(--accent);
+}
+
+/* 滑過去在左邊顯示遊戲名稱（aria-label 由 js/gamer.js 填） */
+#sec-704a .video-item::after {
+  content: attr(aria-label);
+  position: absolute;
+  top: 50%;
+  right: calc(100% + 14px);
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: rgba(20, 24, 32, 0.88);
+  color: #fff;
+  font-size: 0.85rem;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(6px, -50%);
+  transition: opacity 0.2s, transform 0.2s var(--ease);
+}
+
+#sec-704a .video-item:hover::after,
+#sec-704a .video-item:focus-visible::after {
+  opacity: 1;
+  transform: translate(0, -50%);
+}
+
+@media (max-width: 980px) {
+  #sec-704a .video-picker {
+    border-radius: 24px;
+    margin-bottom: 20px;
+  }
+
+  #sec-704a .product-desc:not(.is-tag)::after {
+    content: " ↓";
+  }
+
+  /* 手機沒有滑鼠，名稱標籤不需要 */
+  #sec-704a .video-item::after {
+    display: none;
+  }
+}

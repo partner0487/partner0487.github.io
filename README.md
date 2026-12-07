@@ -4,9 +4,9 @@
 
 這裡除了放自我介紹，也是我試各種網頁想法的地方。想到什麼新東西就做成一個區塊塞進來，所以每一塊背後幾乎都有一個想試的功能。
 
-一開始是用 Nicepage 模板搭出外框（2025/02），之後的區塊都是自己加的。2026/11 把 Nicepage 的 JS 和 CSS 拿掉，現在整個網站是純 HTML / CSS / JavaScript，沒有用框架。
+網站從 2025/02 開始做，整個網站是純 HTML / CSS / JavaScript，沒有用框架。
 
-共用的設計參數（主色、圓角、陰影、動畫曲線）放在 [css/polish.css](css/polish.css)，每一頁最後載入，固定在上方的毛玻璃導覽列、首頁開場和學歷卡片的 grid 排版、區塊標題統一成粗體加一小段漸層線都在這裡。2026/12 清過一次 Nicepage 留下的 CSS：三頁都沒用到的 selector 刪掉，首頁開場和學歷卡片原本靠負 margin、寫死寬高排版的規則也拿掉，改由 polish.css 負責。全站字型只用 Noto Sans TC（英文字也是），只有 RPG 面板用像素字型 DotGothic16。
+共用的設計參數（主色、圓角、陰影、動畫曲線）放在 [css/polish.css](css/polish.css)，每一頁最後載入，固定在上方的毛玻璃導覽列、首頁開場和學歷卡片的 grid 排版、區塊標題統一成粗體加一小段漸層線都在這裡。全站字型只用 Noto Sans TC（英文字也是），只有 RPG 面板用像素字型 DotGothic16。
 
 ## 各區塊做了什麼
 
@@ -78,18 +78,19 @@
 - **清單從記事本來**：我平常用記事本記（✅ 完成、🥰 推薦、🎬 電影、⏩️ 解說、🇨🇳🇯🇵🇰🇷 真人影劇，重複幾次 = 看了幾遍，進行中後面接集數表情），[scripts/anime_txt.py](scripts/anime_txt.py) 把 txt 轉成 [data/anime.json](data/anime.json)
 - **封面**：[scripts/anime_covers.py](scripts/anime_covers.py) 用 Bangumi（有中文片名）搜尋、比對片名挑最像的，找不到再用 AniList；下載成 280px 寬的 WebP 放在 images/anime，對應記在 [data/anime-covers.json](data/anime-covers.json)，對錯的可以手動指定關鍵字或條目編號再跑一次。`--sheet` 會輸出一張全部封面的總覽圖方便檢查
 
-
 **我的 LeetCode**（動漫清單下面，頁面最後一區；[js/leetcode.js](js/leetcode.js)、[css/leetcode.css](css/leetcode.css)）
 - 難度圓環（簡單／中等／困難各解幾題、全站各有幾題）、統計數字（通過率、寫題天數、最長連續、提交次數）、最近一年的提交熱力圖、前十名標籤（點了篩選題目）、可以依難度／標籤／關鍵字篩選的題目列表，每題連到 LeetCode 題目和 GitHub 上的程式碼
+- 題目列表一開始顯示 5 題，按「顯示全部」展開；換篩選條件會回到 5 題
 - 資料：[scripts/leetcode.py](scripts/leetcode.py) 把 LeetCode 公開的 GraphQL（帳號 `i6bpDvBt7B`，不用登入）和 [myLeetCode](https://github.com/partner0487/myLeetCode) repo（檔名 = 題號）整理成 [data/leetcode.json](data/leetcode.json)，GitHub Action（[.github/workflows/leetcode.yml](.github/workflows/leetcode.yml)）每天跑一次，有變化才 commit。題目的題名、難度、標籤查過就存著，之後只查新題
 - 每題可以在 `.cpp` 開頭註解自己寫說明（都選填），列表會顯示：`@approach 方法`、`@complexity 時間 / 空間`、`@note 心得`
 - runtime 和記憶體要登入 LeetCode 才查得到，所以沒有收
+
 ### 每一頁都有
 - **文字入場特效**（[js/reveal.js](js/reveal.js)、[css/reveal.css](css/reveal.css)）：捲到才播、只播一次
   - 首頁「Hello」往上浮、名字逐字彈出、社群圖示依序出現；「斜咖軟體人」像鍵盤打字一樣，游標後面一個字一個字打出來
   - 關於的標題淡入、標題下的線從中間畫出來、三間學校依序滑上來；興趣的「I'm a Gamer」先是亂跳的英文字母，再從左到右定格（每個字母先固定寬度，標題不會左右晃）
   - 效果和選擇器寫成一張表，HTML 不用改；`<head>` 先幫 `<html>` 加 `rv-on` 才藏起來，系統關掉動畫的人直接看到完整文字。藏起來的規則用 `:where()` 壓低權重，入場後的樣式才蓋得過去
-- **手機版選單**：[js/site.js](js/site.js) 負責漢堡選單、響應式斷點、標示目前頁面。這是拿掉 Nicepage 之後自己寫的替代版
+- **手機版選單**：[js/site.js](js/site.js) 負責漢堡選單、響應式斷點、標示目前頁面，沒有用 jQuery 或其他套件
 - **字型**：Google Fonts 只載入 Noto Sans TC（400、500、700），中英文都用它，不同電腦和手機看起來才會一樣；Google 把中文字型切成很多小塊，瀏覽器只下載頁面用到的字。RPG 面板另外用像素字型 DotGothic16
 - **換頁轉場**：首頁、關於、興趣之間切換時淡入淡出，導覽列固定不動（CSS 的 `@view-transition`，在 [css/polish.css](css/polish.css)）。不支援的瀏覽器照舊直接換頁，系統關掉動畫的人也不會播
 - **回到頂端**：關於、興趣這種長頁面捲超過一個畫面，右下角會出現按鈕（js/site.js 產生）。首頁最下面是全螢幕的寶箱，按鈕會擋到作品卡片，所以首頁不放
@@ -106,19 +107,22 @@ about.html          關於：研究方向、學歷、能力面板
 project.html        舊作品頁，轉到首頁的寶箱（noindex）
 404.html            找不到網址時的頁面
 sitemap.xml、robots.txt  給搜尋引擎
-interests.html      興趣：遊戲、動漫
-css/                各區塊的樣式；base.css 是從 Nicepage 精簡下來的共用樣式，site.css 是每頁共用的 footer 等
+interests.html      興趣：遊戲、動漫、LeetCode
+css/                各區塊的樣式；base.css 是共用的版面（格線、選單、文字），polish.css 是共用的設計參數，site.css 是每頁共用的 footer 等
 js/                 各區塊的程式
 images/             profile、social、schools、games、projects、lang（程式語言 icon）、achievements（獎狀）、favicon
 videos/             遊戲背景影片
 models/             3D 模型
 data/               作品、動漫清單、角色面板、GitHub 活動、LeetCode 的資料
 scripts/            github_activity.py：統計 GitHub 上各語言有寫的月份
+                    leetcode.py：整理 LeetCode 解題紀錄
+                    anime_txt.py、anime_covers.py：動漫清單和封面
+.github/workflows/  自動更新 GitHub 活動（每週）和 LeetCode（每天）的資料
 ```
 
 ## 在本機執行
 
-作品頁和動漫清單會用 `fetch` 讀 JSON，直接雙擊打開 HTML 會被瀏覽器擋，要開一個本機伺服器：
+作品、動漫清單、LeetCode 都會用 `fetch` 讀 JSON，直接雙擊打開 HTML 會被瀏覽器擋，要開一個本機伺服器：
 
 ```bash
 python -m http.server

@@ -97,13 +97,6 @@
     });
   });
 
-  // 首頁開場的「打開寶箱看作品」：網址已經是 #projects 時再點，hashchange 不會觸發，手動觸發一次讓寶箱打開
-  document.querySelectorAll('a[href="#projects"]').forEach((a) => {
-    a.addEventListener("click", () => {
-      if (location.hash === "#projects") window.dispatchEvent(new HashChangeEvent("hashchange"));
-    });
-  });
-
   // ---- 5. 深色 / 淺色主題 ----
   // 一開始用哪個主題，已經由 <head> 裡的 script 決定並寫在 <html data-theme>（避免先閃一下白畫面）。
   // 這裡負責：產生切換按鈕、記住使用者的選擇、沒選過的人跟著系統主題走。

@@ -179,12 +179,6 @@
   box-shadow: var(--shadow-md);
 }
 
-.hero-btn-primary {
-  border-color: transparent;
-  background: linear-gradient(90deg, #3d6fd6, #7a4fe0); /* 不跟主題變：深色模式的淺色漸層配白字太淡 */
-  color: #fff !important;
-}
-
 .hero-btn .arrow {
   transition: transform 0.25s var(--ease);
 }

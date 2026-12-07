@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>找不到這一頁 | Partner0487</title>
+  <meta name="robots" content="noindex">
+  <!-- GitHub Pages 找不到網址時會回傳這一頁，可能出現在任何路徑底下，所以資源都用 / 開頭的絕對路徑 -->
+  <script>(() => { let t; try { t = localStorage.getItem("theme"); } catch (e) {} if (t !== "dark" && t !== "light") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"; document.documentElement.dataset.theme = t; })();</script>
+  <link rel="icon" href="/images/favicon/favicon.ico" sizes="any">
+  <link rel="icon" href="/images/favicon/favicon-32.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&amp;display=swap">
+  <meta name="theme-color" content="#3d6fd6">
+  <style>
+    :root {
+      --accent: #3d6fd6;
+      --accent-2: #8a5cf6;
+      --bg: #f4f6fa;
+      --card: #fff;
+      --text: #1c2330;
+      --muted: #5b6575;
+      --hairline: rgba(20, 30, 50, 0.08);
+    }
+
+    :root[data-theme="dark"] {
+      --accent: #7ea6ff;
+      --accent-2: #b794ff;
+      --bg: #181b21;
+      --card: #1e2229;
+      --text: #e8ebf0;
+      --muted: #a0a8b2;
+      --hairline: rgba(255, 255, 255, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      font-family: "Noto Sans TC", system-ui, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--text) 10%, transparent) 1px, transparent 0) 0 0 / 22px 22px,
+        radial-gradient(60% 70% at 20% 25%, color-mix(in srgb, var(--accent) 20%, transparent), transparent 70%),
+        radial-gradient(50% 60% at 85% 80%, color-mix(in srgb, var(--accent-2) 18%, transparent), transparent 70%),
+        var(--bg);
+    }
+
+    main {
+      max-width: 440px;
+      text-align: center;
+    }
+
+    .oc {
+      width: 96px;
+      height: 96px;
+      image-rendering: pixelated;
+      animation: bob 1.6s ease-in-out infinite;
+    }
+
+    @keyframes bob {
+      50% {
+        transform: translateY(-8px);
+      }
+    }
+
+    .code {
+      margin: 8px 0 0;
+      font-size: clamp(4.5rem, 18vw, 7rem);
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -0.04em;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    h1 {
+      margin: 16px 0 0;
+      font-size: 1.5rem;
+    }
+
+    p {
+      margin: 12px 0 0;
+      line-height: 1.8;
+      color: var(--muted);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 999px;
+      border: 1px solid var(--hairline);
+      background: var(--card);
+      color: var(--text);
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 2px 8px rgba(20, 30, 60, 0.08);
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+
+    .btn:hover,
+    .btn:focus-visible {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 32px rgba(20, 30, 60, 0.14);
+    }
+
+    .btn.primary {
+      border-color: transparent;
+      background: var(--accent);
+      color: #fff;
+    }
+
+    :root[data-theme="dark"] .btn.primary {
+      color: #111;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .oc {
+        animation: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main>
+    <img class="oc" src="/images/profile/oc-pixel.png" alt="">
+    <div class="code" aria-hidden="true">404</div>
+    <h1>這裡什麼都沒有</h1>
+    <p>你走到地圖外面了，這個網址找不到東西。<br>可能是連結打錯，或是這一頁已經搬家了。</p>
+    <div class="actions">
+      <a class="btn primary" href="/">回首頁</a>
+      <a class="btn" href="/#projects">去開寶箱 →</a>
+    </div>
+  </main>
+</body>
+
+</html>

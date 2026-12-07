@@ -19,17 +19,53 @@
   <meta property="og:title" content="Partner0487">
   <meta property="og:description" content="Partner0487 的個人網站：成大資訊所碩士生，研究電腦視覺，喜歡做各種軟體專案。">
   <meta property="og:url" content="https://partner0487.github.io/">
+  <link rel="canonical" href="https://partner0487.github.io/">
   <meta property="og:image" content="https://partner0487.github.io/images/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:locale" content="zh_TW">
   <meta name="twitter:card" content="summary_large_image">
+  <!-- 給搜尋引擎看的結構化資料：這個網站是誰的、有哪些社群帳號 -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://partner0487.github.io/#website",
+        "url": "https://partner0487.github.io/",
+        "name": "Partner0487",
+        "inLanguage": "zh-Hant-TW",
+        "author": { "@id": "https://partner0487.github.io/#me" }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://partner0487.github.io/#me",
+        "name": "+7",
+        "alternateName": ["夥伴", "Partner0487"],
+        "url": "https://partner0487.github.io/",
+        "image": "https://partner0487.github.io/images/profile/me.jpg",
+        "jobTitle": "資訊工程碩士生",
+        "description": "成大資訊所碩士生，研究電腦視覺。喜歡把腦袋裡的點子，做成真的能用的軟體。",
+        "affiliation": { "@type": "CollegeOrUniversity", "name": "國立成功大學" },
+        "knowsAbout": ["電腦視覺", "深度學習", "Python", "Android"],
+        "sameAs": [
+          "https://github.com/partner0487",
+          "https://www.youtube.com/@partner0487",
+          "https://www.tiktok.com/@partner0487",
+          "https://www.twitch.tv/own_partner"
+        ]
+      }
+    ]
+  }
+  </script>
 
   <link rel="stylesheet" href="css/base.css" media="screen">
   <link rel="stylesheet" href="css/index.css" media="screen">
   <link rel="stylesheet" href="css/site.css" media="screen">
   <link rel="stylesheet" href="css/blob.css" media="screen">
   <link rel="stylesheet" href="css/chest.css" media="screen">
+  <link rel="stylesheet" href="css/project-list.css" media="screen">
   <link rel="stylesheet" href="css/dark.css">
   <link rel="stylesheet" href="css/reveal.css" media="screen">
   <link rel="stylesheet" href="css/polish.css">
@@ -38,6 +74,7 @@
   <script src="js/reveal.js" defer></script>
   <script src="js/blob.js" defer></script>
   <script src="js/flip.js" defer></script>
+  <script src="js/project-list.js" defer></script>
 
   <!-- three.js（ES module）：importmap 讓 chest.js 可以直接寫 import "three"，版本固定在 r170 -->
   <script type="importmap">
@@ -224,6 +261,20 @@
         <div class="line1">My Project</div>
         <div class="line2">Click to open</div>
       </div>
+      <button type="button" class="project-list-toggle" aria-expanded="false" aria-controls="project-list">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg>
+        <span class="label">用列表看所有作品</span>
+      </button>
+    </div>
+  </section>
+  <!-- 作品的列表模式：不想玩寶箱、或手機跑 3D 太吃力的人看這裡（js/project-list.js） -->
+  <section id="project-list" class="u-palette-5-light-3" hidden aria-label="所有作品">
+    <div class="plist-inner">
+      <div class="plist-title">
+        <h2>所有作品</h2>
+        <button type="button" class="plist-close">收起列表 ↑</button>
+      </div>
+      <div class="plist-groups"></div>
     </div>
   </section>
 

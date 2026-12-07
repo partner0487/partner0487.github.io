@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://partner0487.github.io/sitemap.xml

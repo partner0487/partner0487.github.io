@@ -31,7 +31,8 @@
     - 方塊和植物的像素圖都是用 canvas 一格一格畫的（沒有用 Minecraft 的材質檔），疊在 3D 畫面上面的 DOM，用 CSS transition 播動畫
   - 再點寶箱，作品會飛回去，草地和花草也會收起來
   - 網址 `#projects` 會自動開箱，`#projects/<repo>` 會再打開那個作品的卡片
-- 新增作品只要改 [data/projects.json](data/projects.json)
+- **列表模式**：寶箱右下角（手機在底部）的「用列表看所有作品」按鈕，在寶箱下面展開一般的卡片列表，依分類排好（[js/project-list.js](js/project-list.js)、[css/project-list.css](css/project-list.css)）。給不想玩寶箱、或手機跑 3D 太吃力的人；列表一載入就先排好（藏起來），搜尋引擎也讀得到作品文字。網址 `#project-list` 會直接打開
+- 新增作品只要改 [data/projects.json](data/projects.json)，寶箱和列表都會更新
 - 演變：一開始點寶箱是播傳送門影片再跳到作品頁；後來作品頁整個合併進寶箱
 
 ### 關於（[about.html](about.html)）
@@ -83,9 +84,12 @@
   - 關於的標題淡入、標題下的線從中間畫出來、三間學校依序滑上來；興趣的「I'm a Gamer」先是亂跳的英文字母，再從左到右定格（每個字母先固定寬度，標題不會左右晃）
   - 效果和選擇器寫成一張表，HTML 不用改；`<head>` 先幫 `<html>` 加 `rv-on` 才藏起來，系統關掉動畫的人直接看到完整文字。藏起來的規則用 `:where()` 壓低權重，入場後的樣式才蓋得過去
 - **手機版選單**：[js/site.js](js/site.js) 負責漢堡選單、響應式斷點、標示目前頁面。這是拿掉 Nicepage 之後自己寫的替代版
-- **字型**：Google Fonts 載入 Roboto、Open Sans 和 Noto Sans TC（400、700）。英文用前兩個，中文一律用 Noto Sans TC，不同電腦和手機看起來才會一樣；Google 把中文字型切成很多小塊，瀏覽器只下載頁面用到的字
+- **字型**：Google Fonts 只載入 Noto Sans TC（400、500、700），中英文都用它，不同電腦和手機看起來才會一樣；Google 把中文字型切成很多小塊，瀏覽器只下載頁面用到的字。RPG 面板另外用像素字型 DotGothic16
+- **換頁轉場**：首頁、關於、興趣之間切換時淡入淡出，導覽列固定不動（CSS 的 `@view-transition`，在 [css/polish.css](css/polish.css)）。不支援的瀏覽器照舊直接換頁，系統關掉動畫的人也不會播
+- **回到頂端**：關於、興趣這種長頁面捲超過一個畫面，右下角會出現按鈕（js/site.js 產生）。首頁最下面是全螢幕的寶箱，按鈕會擋到作品卡片，所以首頁不放
 - **footer**：社群連結和 Email
 - **個性簽名**：首頁自我介紹結尾和每頁 footer 的「P4RTNER」。[images/profile/signature.webp](images/profile/signature.webp) 只當 CSS 遮罩用（`mask`），顏色由 CSS 決定：淺色深藍黑、深色米白、footer 一律白色；捲到時用 `clip-path` 由左往右「寫」出來（js/site.js），系統設定減少動態效果的人會直接顯示
+- **搜尋引擎**：首頁 `<head>` 有 JSON-LD 結構化資料（網站作者 +7／夥伴，和 GitHub、YouTube 等帳號），每頁有 canonical 網址；[sitemap.xml](sitemap.xml) 列出三頁，[robots.txt](robots.txt) 指向它。[404.html](404.html) 是找不到網址時 GitHub Pages 顯示的頁面，資源都用 `/` 開頭的絕對路徑，因為它可能出現在任何路徑底下
 - **深色模式**：預設跟著系統主題，導覽列的太陽 / 月亮按鈕可以手動切換，選擇存在 `localStorage`。主題在 `<head>` 裡的一小段 script 就先決定好（寫在 `<html data-theme>`），才不會先閃一下白畫面。樣式集中在 [css/dark.css](css/dark.css)；寶箱的 3D 背景和數字雨是在 JS 裡畫的，聽 `themechange` 事件重畫
 
 ## 專案結構
@@ -93,7 +97,9 @@
 ```
 index.html          首頁
 about.html          關於：研究方向、學歷、能力面板
-project.html        舊作品頁，轉到首頁的寶箱
+project.html        舊作品頁，轉到首頁的寶箱（noindex）
+404.html            找不到網址時的頁面
+sitemap.xml、robots.txt  給搜尋引擎
 interests.html      興趣：遊戲、動漫
 css/                各區塊的樣式；base.css 是從 Nicepage 精簡下來的共用樣式，site.css 是每頁共用的 footer 等
 js/                 各區塊的程式

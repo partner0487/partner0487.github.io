@@ -5,6 +5,7 @@
 // 4. 讓有 data-href 的元素可以點擊（社群圖示）：外部網址開新分頁
 // 5. 深色 / 淺色主題切換（太陽 / 月亮按鈕）
 // 6. 個性簽名的「寫出來」動畫
+// 7. 回到頂端按鈕
 
 (() => {
   const root = document.documentElement;
@@ -182,6 +183,24 @@
       owners.get(parent).push(s);
       signObserver.observe(parent);
     });
+  }
+
+  // ---- 7. 回到頂端 ----
+  // 首頁最下面是全螢幕的寶箱（按鈕會蓋到作品卡片），所以只放在關於、興趣這種長頁面
+  if (!document.getElementById("chest-section")) {
+    const toTop = document.createElement("button");
+    toTop.type = "button";
+    toTop.className = "to-top";
+    toTop.setAttribute("aria-label", "回到頂端");
+    toTop.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>';
+    toTop.addEventListener("click", () => {
+      const smooth = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollTo({ top: 0, behavior: smooth ? "smooth" : "auto" });
+    });
+    body.append(toTop);
+    const updateToTop = () => toTop.classList.toggle("show", window.scrollY > window.innerHeight);
+    window.addEventListener("scroll", updateToTop, { passive: true });
+    updateToTop();
   }
 
   updateResponsive();

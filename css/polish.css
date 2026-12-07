@@ -1,0 +1,299 @@
+/*
+ * 質感升級：共用的設計參數（顏色、圓角、陰影、動畫曲線）和覆寫 Nicepage 舊樣式的地方。
+ * 每一頁最後載入，所以這裡的規則蓋得過前面的檔案。
+ */
+:root {
+  --accent: #3d6fd6;
+  --accent-2: #8a5cf6;
+  --accent-grad: linear-gradient(90deg, var(--accent), var(--accent-2));
+  --text: #1c2330;
+  --muted: #5b6575;
+  --surface: rgba(255, 255, 255, 0.72);
+  --hairline: rgba(20, 30, 50, 0.08);
+  --radius: 16px;
+  --shadow-sm: 0 2px 8px rgba(20, 30, 60, 0.08);
+  --shadow-md: 0 12px 32px rgba(20, 30, 60, 0.14);
+  --ease: cubic-bezier(0.2, 0.8, 0.3, 1);
+  --header-h: 80px;
+}
+
+:root[data-theme="dark"] {
+  --accent: #7ea6ff;
+  --accent-2: #b794ff;
+  --text: #e8ebf0;
+  --muted: #a0a8b2;
+  --surface: rgba(24, 27, 33, 0.72);
+  --hairline: rgba(255, 255, 255, 0.08);
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.45);
+}
+
+::selection {
+  background: color-mix(in srgb, var(--accent) 28%, transparent);
+}
+
+/* ---- 導覽列：固定在上面，半透明毛玻璃 ----
+   毛玻璃畫在 ::before 上：backdrop-filter 直接加在 header 會讓裡面 position: fixed 的手機選單跟著 header 定位 */
+#header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: transparent;
+}
+
+#header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--surface);
+  -webkit-backdrop-filter: saturate(160%) blur(14px);
+  backdrop-filter: saturate(160%) blur(14px);
+  border-bottom: 1px solid var(--hairline);
+}
+
+#header .u-nav-1 .u-nav-link {
+  position: relative;
+  border-radius: 999px;
+  transition: color 0.2s, background-color 0.2s;
+}
+
+#header .u-nav-1 .u-nav-link:hover {
+  color: var(--accent) !important;
+  background-color: color-mix(in srgb, var(--accent) 10%, transparent);
+}
+
+/* 目前這一頁：字下面一個小圓點 */
+#header .u-nav-1 .u-nav-link.active {
+  color: var(--accent) !important;
+}
+
+#header .u-nav-1 .u-nav-link.active::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 2px;
+  width: 5px;
+  height: 5px;
+  margin-left: -2.5px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+/* ---- 首頁開場：改用 grid 排（原本是 Nicepage 用負的 margin 疊出來的） ---- */
+#sec-1b52 .u-sheet-1 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "text  photo"
+    "icons photo";
+  align-content: center;
+  column-gap: 56px;
+  min-height: calc(100svh - var(--header-h));
+  padding: 48px 0;
+}
+
+#sec-1b52 .u-sheet-1::before,
+#sec-1b52 .u-sheet-1::after {
+  display: none; /* .u-clearfix 的偽元素在 grid 裡會變成多出來的格子 */
+}
+
+#sec-1b52 .blobs {
+  position: absolute;
+  inset: 0;
+}
+
+#sec-1b52 .u-group-1 {
+  grid-area: text;
+  align-self: end;
+  width: auto;
+  min-height: 0;
+  margin: 0;
+}
+
+#sec-1b52 .u-container-layout-1 {
+  padding: 0;
+}
+
+#sec-1b52 .u-text-1 {
+  margin: 0 !important;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  text-shadow: none;
+}
+
+#sec-1b52 .u-image-1 {
+  grid-area: photo;
+  width: auto;
+  height: min(700px, calc(100svh - var(--header-h) - 96px));
+  min-height: 420px;
+  aspect-ratio: 3 / 4;
+  margin: 0;
+  object-fit: cover;
+  border-radius: 24px;
+  box-shadow: var(--shadow-md);
+}
+
+#sec-1b52 .u-list-1 {
+  grid-area: icons;
+  align-self: start;
+  width: min(100%, 480px);
+  margin: 28px 0 0 -10px;
+}
+
+.hero-tagline {
+  margin: 20px 0 0;
+  max-width: 30em;
+  font-size: 1.2rem;
+  line-height: 1.8;
+  color: color-mix(in srgb, var(--text) 72%, transparent);
+}
+
+.hero-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.hero-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 22px;
+  border-radius: 999px;
+  border: 1px solid var(--hairline);
+  background: var(--surface);
+  color: var(--text) !important;
+  font-weight: 700;
+  text-decoration: none !important;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.25s var(--ease), box-shadow 0.25s, background-color 0.2s;
+}
+
+.hero-btn:hover,
+.hero-btn:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.hero-btn-primary {
+  border-color: transparent;
+  background: linear-gradient(90deg, #3d6fd6, #7a4fe0); /* 不跟主題變：深色模式的淺色漸層配白字太淡 */
+  color: #fff !important;
+}
+
+.hero-btn .arrow {
+  transition: transform 0.25s var(--ease);
+}
+
+.hero-btn:hover .arrow {
+  transform: translateX(3px);
+}
+
+/* 社群圖示：滑過去浮起來 */
+#sec-1b52 img[data-href] {
+  cursor: pointer;
+  border-radius: 50%;
+  transition: transform 0.25s var(--ease), box-shadow 0.25s;
+}
+
+#sec-1b52 img[data-href]:hover {
+  transform: translateY(-4px) scale(1.06);
+  box-shadow: 0 8px 18px rgba(20, 30, 60, 0.25);
+}
+
+@media (max-width: 991px) {
+  #sec-1b52 .u-sheet-1 {
+    column-gap: 32px;
+  }
+
+  #sec-1b52 .u-image-1 {
+    height: 480px;
+    min-height: 0;
+  }
+
+  #sec-1b52 .u-text-1 {
+    margin-right: 0 !important;
+  }
+}
+
+@media (max-width: 767px) {
+  #sec-1b52 .u-sheet-1 {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "text" "photo" "icons";
+    min-height: 0;
+    padding: 32px 0 40px;
+  }
+
+  #sec-1b52 .u-image-1 {
+    width: 100%;
+    height: auto;
+    margin-top: 32px;
+  }
+
+  #sec-1b52 .u-list-1 {
+    width: 100%;
+    margin: 20px 0 0;
+  }
+
+  .hero-tagline {
+    font-size: 1.05rem;
+  }
+}
+
+/* ---- 區塊標題：統一成深色粗體 + 一小段漸層線 ---- */
+#block-3 .u-text-1,
+#research .u-text-1,
+#sec-6049 > .u-sheet > .u-text-1 {
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--text) !important;
+}
+
+#research .u-text-1,
+#sec-6049 > .u-sheet > .u-text-1 {
+  margin-top: 96px;
+}
+
+#research .u-line-1,
+#sec-6049 .u-line-1 {
+  width: 64px;
+  height: 4px;
+  margin: 18px auto 0;
+  border: 0;
+  border-radius: 2px;
+  background: var(--accent-grad);
+}
+
+/* 學歷的系所名稱（原本是 Nicepage 的藍） */
+#sec-6049 .u-text-palette-1-base {
+  color: var(--accent) !important;
+}
+
+/* 自我介紹卡片 */
+.intro-face {
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-md);
+}
+
+#block-3 .u-text-2 {
+  line-height: 1.9;
+  color: var(--muted);
+}
+
+/* ---- 寶箱區的「My Project」：提示文字改成膠囊，不要描黑邊 ---- */
+.floating-label .line2 {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.45);
+  color: #fff;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-shadow: none;
+}

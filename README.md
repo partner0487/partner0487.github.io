@@ -6,6 +6,8 @@
 
 一開始是用 Nicepage 模板搭出外框（2025/02），之後的區塊都是自己加的。2026/11 把 Nicepage 的 JS 和 CSS 拿掉，現在整個網站是純 HTML / CSS / JavaScript，沒有用框架。
 
+共用的設計參數（主色、圓角、陰影、動畫曲線）放在 [css/polish.css](css/polish.css)，每一頁最後載入，也負責蓋掉 Nicepage 留下的舊樣式：固定在上方的毛玻璃導覽列、首頁開場改用 grid 排版、區塊標題統一成粗體加一小段漸層線。
+
 ## 各區塊做了什麼
 
 網站分成三頁：首頁、關於、興趣。作品放在首頁的寶箱裡。
@@ -14,6 +16,7 @@
 
 **自我介紹**
 - **彈跳 blob 背景**：幾個模糊的彩色圓用 `requestAnimationFrame` 在畫面裡亂跑，碰到邊界就反彈。（[js/blob.js](js/blob.js)）
+- 一句簡介和兩個按鈕：「打開寶箱看作品」連到 `#projects`（會捲到寶箱並開箱）、「關於我」
 - 社群圖示列：GitHub、Email、Discord、YouTube、TikTok、Twitch
 - **翻面卡**：「斜咖軟體人」旁邊的照片，正面是兔兔，點一下會彈起來在空中轉兩圈半，落地換成本人照片，再點翻回來（Web Animations API + CSS 3D `backface-visibility`）（[js/flip.js](js/flip.js)）
 

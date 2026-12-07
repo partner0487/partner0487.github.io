@@ -131,6 +131,7 @@
   // 效果 ← 選擇器（找不到的就跳過，所以三頁共用同一份設定）
   const plan = [
     ["hello", ".u-section-1 .u-title"],
+    ["fade", ".hero-tagline, .hero-cta"],
     ["type", "#block-3 .u-text-1"],
     ["fade", "#block-3 .u-text-2"],
     ["fade", "#research .u-text-1, #sec-6049 > .u-sheet > .u-text-1"],

@@ -7,6 +7,8 @@
 .rv-on :where(
   .u-section-1 .u-title,
   .u-section-1 .u-repeater-item,
+  .hero-tagline,
+  .hero-cta,
   #block-3 .u-text-1,
   #block-3 .u-text-2,
   #research .u-text-1,
@@ -53,6 +55,15 @@
 @keyframes rv-pop {
   from { opacity: 0; transform: translateY(0.4em) scale(0.4); }
   to { opacity: 1; transform: none; }
+}
+
+/* 首頁開場的簡介和按鈕：等名字彈完再出來 */
+.hero-tagline.rv-in {
+  animation-delay: 0.7s !important;
+}
+
+.hero-cta.rv-in {
+  animation-delay: 0.85s !important;
 }
 
 /* ---- 淡入上浮 ---- */

@@ -3,7 +3,7 @@
  * 每一頁最後載入，所以這裡的規則蓋得過前面的檔案。
  */
 :root {
-  --accent: #3d6fd6;
+  --accent: #3561bb; /* 淺藍底上的藍字要到 4.5 */
   --accent-2: #8a5cf6;
   --accent-grad: linear-gradient(90deg, var(--accent), var(--accent-2));
   --text: #1c2330;
@@ -150,6 +150,13 @@
   color: color-mix(in srgb, var(--text) 72%, transparent);
 }
 
+/* 深色主題：背景的 blob 會飄到這段字後面，最亮的地方是淺藍色，字幾乎看不到
+   → 字不要那麼透明，再墊一層柔和的深色陰影 */
+:root[data-theme="dark"] .hero-tagline {
+  color: color-mix(in srgb, var(--text) 90%, transparent);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55), 0 0 12px rgba(0, 0, 0, 0.45);
+}
+
 .hero-cta {
   display: flex;
   flex-wrap: wrap;
@@ -285,7 +292,7 @@
   margin-top: 8px;
   padding: 4px 12px;
   border-radius: 999px;
-  background: rgba(0, 0, 0, 0.45);
+  background: rgba(0, 0, 0, 0.6); /* 0.45 時白字只有 3.1 */
   color: #fff;
   font-size: 13px;
   letter-spacing: 0.08em;

@@ -6,7 +6,7 @@
 
 網站從 2025/02 開始做，整個網站是純 HTML / CSS / JavaScript，沒有用框架。
 
-共用的設計參數（主色、圓角、陰影、動畫曲線）放在 [css/polish.css](css/polish.css)，每一頁最後載入，固定在上方的毛玻璃導覽列、首頁開場和學歷卡片的 grid 排版、區塊標題統一成粗體加一小段漸層線都在這裡。全站字型只用 Noto Sans TC（英文字也是），只有 RPG 面板用像素字型 DotGothic16。
+共用的設計參數（主色、圓角、陰影、動畫曲線）放在 [css/polish.css](css/polish.css)，每一頁最後載入，固定在上方的毛玻璃導覽列、首頁開場和學歷卡片的 grid 排版、區塊標題統一成粗體加一小段漸層線都在這裡。全站字型只用 Noto Sans TC（英文字也是），只有 RPG 面板用像素字型俐方體11號（Cubic 11）。
 
 ## 各區塊做了什麼
 
@@ -42,7 +42,7 @@
 - 學校 logo 可以點，連到系網站；地點連到 Google 地圖
 
 **RPG 角色面板**
-- 做成經典 JRPG 的視窗（深藍漸層、白框、像素字型 DotGothic16），資料在 [data/character.json](data/character.json)（[js/status.js](js/status.js)）
+- 做成經典 JRPG 的視窗（深藍漸層、白框、像素字型俐方體11號），資料在 [data/character.json](data/character.json)（[js/status.js](js/status.js)）
   - **角色**：像素頭像（自己的 OC 轉成 48×48 的像素圖，images/profile/oc-pixel.png）、職業（`classPath` 轉職路線：初心者 → 一轉 → 二轉，點職業可以看轉職紀錄）、稱號、ARPG 屬性（左欄有顏色：HP 熱情、MP 點子、VIT 體力、LUK 幸運、CHA 魅力；右欄紫色：STR 實作、INT 智力、SPD 速度、PER 眼力、ELO 口才；條的顏色寫在 `color`）和遊戲屬性（`gamer`：定位「大腦型玩家」，TAC 博弈、DEX 操作、ACC 準度）；等級 = 從 `startedCoding` 開始寫程式到現在的月數，EXP 條是這個月過了幾天
   - **寵物**：`pets` 一隻一列，排三列（`null` 的位置是空位：虛線框中間一個 +，欄位寫 ＿＿）。小樹累了就捲成一球睡覺，小奈會翻肚子討摸、冒愛心；院子的天空跟著看的人當地時間換成早上、中午、傍晚、晚上（`SKIES`）；院子左上角的衣服按鈕可以幫牠們穿脫衣服（`outfit` 是衣服名稱，像素圖的穿法寫在 `PET_SPRITES` 的 `clothes`）；`sprite` 對到 js/status.js 裡的 `PET_SPRITES`；圖是照片照著畫的，在 js/status.js 裡用字串一格一格畫。只有切到這一頁、而且面板在畫面上時才跑動畫
   - **技能**：等級 = 實際有在寫的月數 = `base`（到 `githubFrom` 為止手動估的月數，一學期的課算 6）＋ 之後 GitHub 上有 commit 改到這個語言檔案的月份；Git 則是有 commit 的月份數。GitHub 的部分由 [scripts/github_activity.py](scripts/github_activity.py) 統計成 [data/github-activity.json](data/github-activity.json)，GitHub Action（[.github/workflows/github-activity.yml](.github/workflows/github-activity.yml)）每週一自動跑一次，有變化才 commit。依等級排序，進度條是跟最高等技能的比例；選一個技能，下方對話框會用打字機效果說明，並列出用它做過的作品，點了打開首頁寶箱的那張卡片
@@ -50,7 +50,7 @@
   - 可以用鍵盤操作：← → 換分頁、↑ ↓ 移動、Enter 選擇；點對話框直接顯示完整文字
   - 捲到面板才開始跑數字和進度條（`IntersectionObserver`）
 - **數字雨背景**：用 canvas 畫駭客任務那種往下掉的字元，用 `ResizeObserver` 跟著面板大小重設（[js/matrix.js](js/matrix.js)）
-- 小坑：DotGothic16 是日文字型，沒有繁體的「狀」「值」等字，所以分頁叫「角色」不叫「狀態」；缺的字會改用 Noto Sans TC 顯示
+- 字型：俐方體11號（[Cubic 11](https://github.com/ACh-K/Cubic-11)，OFL 授權，放在 [fonts/](fonts/)）是有繁體中文的點陣字。原本用的 DotGothic16 是日文字型，缺「狀」「值」「說」等 40 幾個繁體字，缺的字會變成平滑字體夾在像素字中間，所以換掉。俐方體目前只缺「筊」，這個字會用 Noto Sans TC 顯示
 
 ### 以前的作品頁
 - 一開始用 GitHub API 抓所有 repo、依程式語言篩選。後來改成自己整理在 JSON，因為 API 有次數限制，也會抓到不想放的 repo
@@ -91,7 +91,7 @@
   - 關於的標題淡入、標題下的線從中間畫出來、三間學校依序滑上來；興趣的「I'm a Gamer」先是亂跳的英文字母，再從左到右定格（每個字母先固定寬度，標題不會左右晃）
   - 效果和選擇器寫成一張表，HTML 不用改；`<head>` 先幫 `<html>` 加 `rv-on` 才藏起來，系統關掉動畫的人直接看到完整文字。藏起來的規則用 `:where()` 壓低權重，入場後的樣式才蓋得過去
 - **手機版選單**：[js/site.js](js/site.js) 負責漢堡選單、響應式斷點、標示目前頁面，沒有用 jQuery 或其他套件
-- **字型**：Google Fonts 只載入 Noto Sans TC（400、500、700），中英文都用它，不同電腦和手機看起來才會一樣；Google 把中文字型切成很多小塊，瀏覽器只下載頁面用到的字。RPG 面板另外用像素字型 DotGothic16
+- **字型**：Google Fonts 只載入 Noto Sans TC（400、500、700），中英文都用它，不同電腦和手機看起來才會一樣；Google 把中文字型切成很多小塊，瀏覽器只下載頁面用到的字。RPG 面板另外用自己放的像素字型俐方體11號（約 400 KB，只有關於頁會載入）
 - **換頁轉場**：首頁、關於、興趣之間切換時淡入淡出，導覽列固定不動（CSS 的 `@view-transition`，在 [css/polish.css](css/polish.css)）。不支援的瀏覽器照舊直接換頁，系統關掉動畫的人也不會播
 - **回到頂端**：關於、興趣這種長頁面捲超過一個畫面，右下角會出現按鈕（js/site.js 產生）。首頁最下面是全螢幕的寶箱，按鈕會擋到作品卡片，所以首頁不放
 - **footer**：社群連結和 Email

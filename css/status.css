@@ -1,3 +1,10 @@
+/* 俐方體11號（Cubic 11）：有繁體中文的像素字型，OFL 授權，fonts/Cubic_11-OFL.txt */
+@font-face {
+  font-family: "Cubic 11";
+  src: url("../fonts/Cubic_11.woff2") format("woff2");
+  font-display: swap;
+}
+
 /* 關於頁：數字雨背景 + RPG 角色面板（經典 JRPG 視窗風格） */
 
 /* ---- 數字雨（js/matrix.js） ---- */
@@ -22,7 +29,7 @@
   max-width: 640px;
   margin: 2.5rem auto;
   padding: 0 12px;
-  font-family: "DotGothic16", "Noto Sans TC", sans-serif;
+  font-family: "Cubic 11", "Noto Sans TC", sans-serif;
   text-align: left;
 }
 
@@ -51,7 +58,7 @@
 
 .rpg-heading {
   margin: 0 0 10px;
-  color: #ffe08a;
+  color: #ffeebd;
   font-size: 1.1rem;
   font-weight: normal;
 }
@@ -85,7 +92,7 @@
 
 .rpg-tab[aria-selected="true"] {
   opacity: 1;
-  color: #ffe08a;
+  color: #ffeebd;
 }
 
 /* ▶ 游標（一閃一閃） */
@@ -146,7 +153,7 @@
 }
 
 .rpg-info dt {
-  color: #a9c1ff;
+  color: #cedcff;
 }
 
 .rpg-info dd {
@@ -166,12 +173,12 @@
 .rpg-class:hover,
 .rpg-class:focus-visible {
   outline: none;
-  color: #ffe08a;
-  border-bottom-color: #ffe08a;
+  color: #ffeebd;
+  border-bottom-color: #ffeebd;
 }
 
 .rpg-info .rpg-title {
-  color: #ffe08a;
+  color: #ffeebd;
 }
 
 .rpg-info .rpg-level {
@@ -189,18 +196,18 @@
 }
 
 .rpg-label {
-  color: #ffe08a;
+  color: #ffeebd;
 }
 
 .rpg-hint {
   margin: 6px 0 0;
-  color: #a9c1ff;
+  color: #cedcff;
   font-size: 0.85rem;
 }
 
 .rpg-sub {
   margin: 16px 0 6px;
-  color: #ffe08a;
+  color: #ffeebd;
   font-size: 1rem;
   font-weight: normal;
 }
@@ -328,7 +335,7 @@
 .rpg-badge:focus-visible,
 .rpg-badge.selected {
   outline: none;
-  border-color: #ffe08a;
+  border-color: #ffeebd;
   background: rgba(255, 255, 255, 0.12);
 }
 
@@ -362,7 +369,7 @@
 }
 
 .rpg-badge-date {
-  color: #a9c1ff;
+  color: #cedcff;
   font-size: 0.75rem;
 }
 
@@ -390,7 +397,7 @@
   padding: 2px 0;
   border: none;
   background: none;
-  color: #ffe08a !important;
+  color: #ffeebd !important;
   cursor: pointer;
 }
 
@@ -407,7 +414,7 @@
   height: fit-content;
   max-width: min(92vw, 900px);
   padding: 14px;
-  font-family: "DotGothic16", "Noto Sans TC", sans-serif;
+  font-family: "Cubic 11", "Noto Sans TC", sans-serif;
   text-align: center;
   cursor: pointer;
 }
@@ -428,11 +435,11 @@
 
 .rpg-proof-caption {
   margin: 10px 0 0;
-  color: #ffe08a;
+  color: #ffeebd;
 }
 
 .rpg-proof-hint {
-  color: #a9c1ff;
+  color: #cedcff;
   font-size: 0.75rem;
 }
 
@@ -462,7 +469,7 @@
 }
 
 .rpg-links a {
-  color: #ffe08a;
+  color: #ffeebd;
 }
 
 .rpg-links a::before {
@@ -537,7 +544,7 @@
 .rpg-stat {
   display: inline-block;
   min-width: 2.4em;
-  color: #ffe08a;
+  color: #ffeebd;
   font-size: 0.85em;
 }
 
@@ -610,7 +617,7 @@
 .rpg-gstat:focus-visible,
 .rpg-gstat.selected {
   outline: none;
-  border-color: #ffe08a;
+  border-color: #ffeebd;
   background: rgba(255, 255, 255, 0.12);
 }
 

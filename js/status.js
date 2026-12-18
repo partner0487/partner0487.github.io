@@ -748,10 +748,10 @@
           // 睡覺時頭上冒 Z z
           const t = (now / 1000) % 1.8;
           ctx.fillStyle = "#ffffff";
-          ctx.font = `bold ${PX * 5}px DotGothic16, monospace`;
+          ctx.font = `bold ${PX * 5}px "Cubic 11", monospace`;
           ctx.globalAlpha = 1 - t / 1.8;
           ctx.fillText("Z", headX + t * PX * 3, y + PX * 4 - t * PX * 5);
-          ctx.font = `bold ${PX * 3.4}px DotGothic16, monospace`;
+          ctx.font = `bold ${PX * 3.4}px "Cubic 11", monospace`;
           ctx.fillText("z", headX + PX * 4 + t * PX * 2, y - t * PX * 3.4);
         } else {
           // 翻肚子時冒愛心

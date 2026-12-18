@@ -44,7 +44,7 @@
   --an-bg: linear-gradient(135deg, #f7f7f9, #eceef2);
   --an-text: #1a1a1a;
   --an-soft: #444;
-  --an-faint: #888;
+  --an-faint: #6b6b6b;
   --an-fill: rgba(0, 0, 0, 0.05);
   --an-fill-hover: rgba(0, 0, 0, 0.1);
   --an-line: rgba(0, 0, 0, 0.14);
@@ -91,9 +91,13 @@
 }
 
 .anime-tab[aria-selected="true"] {
-  background: #ff416c;
-  border-color: #ff416c;
+  background: #d9375c; /* #ff416c 上的白字對比只有 3.4，調深一點 */
+  border-color: #d9375c;
   color: #fff;
+}
+
+.anime-tab[aria-selected="true"] .anime-tab-count {
+  opacity: 1; /* 半透明的數字在紅底上看不清楚 */
 }
 
 .anime-tab-count {

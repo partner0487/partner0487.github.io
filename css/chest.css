@@ -191,7 +191,7 @@
 .chest-card-links a {
   padding: 6px 16px;
   border-radius: 12px;
-  background: linear-gradient(135deg, #4e54c8, #8f94fb);
+  background: linear-gradient(135deg, #4e54c8, #6b6fbc); /* 右下原本 #8f94fb 太淺，白字對比不夠 */
   color: #fff;
   font-size: 0.9rem;
   font-weight: bold;
@@ -320,7 +320,7 @@
 
 /* 淺色主題：標題在白底上光暈會糊掉、字太淡 → 顏色調深一階，發光換成淡淡的陰影（深色主題維持發光） */
 :root:not([data-theme="dark"]) .floating-label .line1 {
-  background: linear-gradient(90deg, #1fae7a 0%, #109a68 40%, #005c45 100%);
+  background: linear-gradient(90deg, #1da271 0%, #109a68 40%, #005c45 100%);
   -webkit-background-clip: text;
   background-clip: text;
   text-shadow: none;

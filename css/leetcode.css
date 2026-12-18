@@ -35,7 +35,7 @@
 }
 
 :root:not([data-theme="dark"]) .lc-label .line1 {
-  background: linear-gradient(90deg, #f0a020 0%, #e07a00 50%, #b85c00 100%);
+  background: linear-gradient(90deg, #ca861b 0%, #e07a00 50%, #b85c00 100%);
   -webkit-background-clip: text;
   background-clip: text;
   text-shadow: none;
@@ -177,9 +177,27 @@
   color: var(--text);
 }
 
-.lc-easy { color: var(--easy); }
-.lc-medium { color: var(--medium); }
-.lc-hard { color: var(--hard); }
+/* 圓環和進度條用 LeetCode 原本的亮色；文字另外用 --*-text：
+   淺色主題原本的顏色在白底上太淡（2～3.7），文字調深到 4.5 以上，深色主題只有紅色要調亮 */
+.lc-section {
+  --easy-text: var(--easy);
+  --medium-text: var(--medium);
+  --hard-text: var(--hard);
+}
+
+:root:not([data-theme="dark"]) .lc-section {
+  --easy-text: #12766a;
+  --medium-text: #8e5e13;
+  --hard-text: #bd3835;
+}
+
+:root[data-theme="dark"] .lc-section {
+  --hard-text: #f36f6c;
+}
+
+.lc-easy { color: var(--easy-text); }
+.lc-medium { color: var(--medium-text); }
+.lc-hard { color: var(--hard-text); }
 
 /* ---- 數字 ---- */
 .lc-stats {

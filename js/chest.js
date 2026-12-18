@@ -14,6 +14,13 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 THREE.ColorManagement.enabled = false;
 
 const container = document.getElementById("chest-section");
+
+// 3D 畫面的大小。手機上下滑動時網址列會縮起來／跑出來，視窗高度跟著變、觸發 resize，
+// 如果每次都照新高度重設畫布和鏡頭，寶箱和掉落物就會整個跳一下。
+// 所以觸控裝置只有寬度變了（轉螢幕）才重新排版，只有高度變的就沿用原本的大小。
+let screenW = window.innerWidth;
+let screenH = window.innerHeight;
+const touchDevice = window.matchMedia("(pointer: coarse)").matches;
 const hint = container.querySelector(".floating-label .line2");
 const itemLabel = document.createElement("div");
 itemLabel.className = "chest-item-label";
@@ -287,10 +294,10 @@ function init() {
   renderer = new THREE.WebGLRenderer({ alpha: false, antialias: true });
   renderer.outputColorSpace = THREE.LinearSRGBColorSpace; // 跟 r109 一樣，輸出時不做 sRGB 轉換
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-  renderer.setSize(window.innerWidth, window.innerHeight);
+  renderer.setSize(screenW, screenH);
   container.appendChild(renderer.domElement);
 
-  camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 1000);
+  camera = new THREE.PerspectiveCamera(45, screenW / screenH, 0.1, 1000);
   camera.position.z = CAMERA_Z;
 
   // 2. r155 之後光源改成物理單位，強度乘上 π 才會跟原本一樣亮
@@ -363,9 +370,12 @@ function init() {
   });
 
   window.addEventListener("resize", () => {
-    camera.aspect = window.innerWidth / window.innerHeight;
+    if (touchDevice && window.innerWidth === screenW) return; // 只是網址列在縮放，見 screenW 那裡的說明
+    screenW = window.innerWidth;
+    screenH = window.innerHeight;
+    camera.aspect = screenW / screenH;
     camera.updateProjectionMatrix();
-    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setSize(screenW, screenH);
     applyViewOffset();
     if (dropped) buildGround(); // 草地的欄數、花草的位置跟著寬度重排
     if (dropped) layoutItems(false); // 換到新螢幕大小的位置
@@ -436,8 +446,8 @@ function makeTexture(project) {
 // ---- 排版：在螢幕上找寶箱周圍的空位，再換算成 3D 座標 ----
 // 寶箱和掉落物可以用的範圍：平常是整個畫面；打開卡片時桌機剩左邊、手機剩卡片上面
 function viewRegion() {
-  const W = window.innerWidth;
-  const H = window.innerHeight;
+  const W = screenW;
+  const H = screenH;
   const bottom = H - groundHeight(); // 最下面的草地不能放東西
   // 上面的 My Project 標題也不能放：寶箱要擺在「標題下面到草地上面」的正中間，
   // 不然矮的螢幕上寶箱上方塞不下掉落物、下方很多，看起來整圈歪掉
@@ -480,7 +490,7 @@ function closedChestCenter() {
 
 function idleCameraY(z) {
   if (!model || camera.aspect >= 1) return 0;
-  const H = window.innerHeight;
+  const H = screenH;
   const center = closedChestCenter();
   const worldPerPx = (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * (z - center.z)) / H;
   const label = container.querySelector(".floating-label").getBoundingClientRect();
@@ -500,8 +510,8 @@ function frameIdle(immediate = false) {
 }
 
 function applyViewOffset() {
-  const W = window.innerWidth;
-  const H = window.innerHeight;
+  const W = screenW;
+  const H = screenH;
   const idle = Math.abs(viewOffset.x) < 0.5 && Math.abs(viewOffset.y) < 0.5 && !viewOffsetTarget.x && !viewOffsetTarget.y;
   if (idle) {
     if (camera.view) camera.clearViewOffset();
@@ -511,8 +521,8 @@ function applyViewOffset() {
 }
 
 function layoutItems(fromChest) {
-  const W = window.innerWidth;
-  const H = window.innerHeight;
+  const W = screenW;
+  const H = screenH;
   const mobile = W < 600;
   const region = viewRegion();
   const regionW = region.x1 - region.x0;
@@ -985,8 +995,8 @@ init();
 
 // 寶箱跟著滑鼠轉
 document.body.addEventListener("mousemove", (event) => {
-  const mouseX = (event.clientX / window.innerWidth) * 2 - 1;
-  const mouseY = -(event.clientY / window.innerHeight) * 2 + 1;
+  const mouseX = (event.clientX / screenW) * 2 - 1;
+  const mouseY = -(event.clientY / screenH) * 2 + 1;
 
   if (model) {
     const rotationX = mouseY * -1;

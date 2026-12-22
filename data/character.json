@@ -46,14 +46,15 @@
     { "name": "CSS", "base": 21, "from": "跟 HTML 一起寫的，這個網站的樣式也是", "github": "CSS", "langs": ["html"] },
     { "name": "SQL", "base": 12, "from": "資料庫系統，加上專案裡用到的資料庫", "github": "SQL", "langs": [] },
     { "name": "Java", "base": 10, "from": "JAVA 程式設計和它的期末專案", "github": "Java", "langs": ["java"] },
-    { "name": "TypeScript", "base": 10, "from": "軟體工程的海大拍賣平台", "github": "TypeScript", "langs": ["react"] },
+    { "name": "TypeScript", "base": 10, "from": "軟體工程的海大拍賣平台，還有 BeyondWatch 的網站和桌面版", "github": "TypeScript", "langs": ["react"] },
     { "name": "C", "base": 15, "from": "大一程式設計，寫法跟 C++ 大同小異，只是平常比較少用", "github": "C", "langs": [] },
     { "name": "Verilog", "base": 6, "from": "數位系統設計，一個學期", "github": "Verilog", "langs": [] },
     { "name": "MIPS", "base": 6, "from": "微處理器原理與組合語言，一個學期", "github": "MIPS", "langs": [] },
     { "name": "PHP", "base": 6, "from": "崩鐵圖鑑的後端", "github": "PHP", "langs": [] },
     { "name": "Kotlin", "base": 5, "from": "Android 行動裝置軟體設計，做了學分計算機", "github": "Kotlin", "langs": ["kotlin"] },
     { "name": "Dart", "base": 1, "from": "用 Flutter 做任務系統", "github": "Dart", "langs": ["dart"] },
-    { "name": "C#", "base": 1, "from": "2024 年玩 Unity 時寫了 AR 擲筊，2026 年整理後重新上傳", "github": "C#", "langs": ["unity"] }
+    { "name": "C#", "base": 1, "from": "2024 年玩 Unity 時寫了 AR 擲筊，2026 年整理後重新上傳", "github": "C#", "langs": ["unity"] },
+    { "name": "Rust", "base": 0, "from": "2026 年做 BeyondWatch 桌面版（Tauri）的畫面辨識：抓遊戲畫面、比對英雄頭像、讀地圖名", "github": "Rust", "langs": [] }
   ],
   "lifeSkills": [
     { "name": "睡覺", "value": 96, "desc": "哪裡都能睡，旁邊在施工、在打仗都照睡，小樹就是跟我學的。" },

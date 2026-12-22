@@ -72,6 +72,17 @@
           { "label": "GitHub", "url": "https://github.com/partner0487/Jiaobei_AR" },
           { "label": "下載", "url": "https://github.com/partner0487/Jiaobei_AR/releases" }
         ]
+      },
+      {
+        "name": "BeyondWatch",
+        "desc": "鬥陣特攻 2 的輔助網站和 Windows 桌面版：看官方英雄數據、依照敵我陣容和地圖推薦英雄、推薦競技要禁用的英雄，數據每天自動更新。桌面版在遊戲中按 Tab 就會辨識計分面板，把雙方陣容和地圖自動填進推薦頁。前身是 2022 年網頁程式設計的期末專題「Overwatch2 最佳陣容模擬器」。",
+        "lang": "react",
+        "icon": "images/projects/beyond-watch.png",
+        "links": [
+          { "label": "GitHub", "url": "https://github.com/partner0487/BeyondWatch" },
+          { "label": "網站", "url": "https://beyond-watch.vercel.app" },
+          { "label": "下載", "url": "https://github.com/partner0487/BeyondWatch/releases/latest" }
+        ]
       }
     ]
   },

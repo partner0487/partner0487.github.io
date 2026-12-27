@@ -1,5 +1,26 @@
 [
   {
+    "category": "實驗室研究/計畫",
+    "projects": [
+      {
+        "id": "hitter-skeleton",
+        "name": "Hitter Skeleton",
+        "desc": "和台鋼雄鷹合作的棒球打擊動作分析：兩台工業相機從正面和側面同步錄影，YOLO 偵測打者和球棒、ViTPose 抓骨架，分析揮棒、動作階段和 3D 姿態。",
+        "lang": "python",
+        "private": true,
+        "links": []
+      },
+      {
+        "id": "nckuh-gait-skeleton",
+        "name": "NckuH Gait Skeleton",
+        "desc": "和成大醫院合作的人體骨架與步態分析：從側面拍行走影片，YOLO 偵測、BoTSORT 追蹤、ViTPose 抓 26 個關節點，算出關節角度和時空、姿勢等步態指標，並和 IMU 量到的關節角度比對驗證。附操作介面，可以一次批量分析所有受試者的影片。",
+        "lang": "python",
+        "private": true,
+        "links": []
+      }
+    ]
+  },
+  {
     "category": "碩士課程",
     "projects": [
       {

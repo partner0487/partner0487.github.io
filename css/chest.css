@@ -67,6 +67,50 @@
   opacity: 1;
 }
 
+/* ---- 類別名稱：開箱後每一區作品上面的標題（位置由 js/chest.js 每一幀算好放進 transform） ---- */
+.chest-group-labels {
+  position: absolute;
+  inset: 0;
+  z-index: 15;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.chest-group-label {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.4;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+
+.chest-group-label::before {
+  content: "";
+  width: 4px;
+  height: 1.05em;
+  border-radius: 2px;
+  background: var(--accent-grad);
+}
+
+.chest-group-label.show {
+  opacity: 1;
+}
+
+@media (max-width: 599px) {
+  .chest-group-label {
+    font-size: 12px;
+    gap: 5px;
+  }
+}
+
 /* ---- 點作品後從右邊滑出來的卡片（手機從下面滑上來） ---- */
 .floating-label {
   transition: left 0.6s ease, opacity 0.3s;

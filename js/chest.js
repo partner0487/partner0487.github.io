@@ -455,7 +455,12 @@ function viewRegion() {
   const top = Math.max(0, label.bottom - container.getBoundingClientRect().top + 8);
   if (!selected) return { x0: 0, x1: W, y0: top, y1: bottom };
   // 手機：固定預留卡片的最大高度（CSS 的 max-height: 48%），換作品時掉落物才不會因為卡片高度不同而整個重排；標題會淡出，不用避開
-  if (W < 600) return { x0: 0, x1: W, y0: 0, y1: H * 0.52 - 24 };
+  // 上面要讓出右上角的主題切換和選單按鈕（header 疊在這個區塊上面）
+  if (W < 600) {
+    const header = document.getElementById("header");
+    const y0 = header ? Math.max(0, header.getBoundingClientRect().bottom - container.getBoundingClientRect().top) : 0;
+    return { x0: 0, x1: W, y0, y1: H * 0.52 - 24 };
+  }
   return { x0: 0, x1: W * 0.55, y0: top, y1: bottom };
 }
 
@@ -531,47 +536,243 @@ function layoutItems(fromChest) {
   // 把整個畫面平移，讓寶箱出現在可用範圍的正中間
   viewOffsetTarget.x = W / 2 - (region.x0 + region.x1) / 2;
   viewOffsetTarget.y = H / 2 - (region.y0 + region.y1) / 2;
+  cameraTargetY = 0; // 開箱後的構圖用 viewOffset 置中，鏡頭回到原本的高度
 
-  // 1. 決定鏡頭要退多遠：讓寶箱縮到可用範圍高度的 3 成左右，窄的時候還要看寬度
   const box = chestBox();
   const size = box.getSize(new THREE.Vector3());
   const viewH = (z) => 2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * z;
-  const zForHeight = (size.y * H) / (0.3 * regionH * viewH(1));
-  const zForWidth = (size.x * W) / (0.42 * regionW * viewH(1) * camera.aspect);
-  cameraTargetZ = Math.max(CAMERA_Z, zForHeight, zForWidth);
-  cameraTargetY = 0; // 開箱後的構圖用 viewOffset 置中，鏡頭回到原本的高度
-
-  // 用「退好、平移好之後」的鏡頭來算位置
-  const cam = camera.clone();
-  cam.position.z = cameraTargetZ;
-  cam.position.y = cameraTargetY;
-  cam.setViewOffset(W, H, viewOffsetTarget.x, viewOffsetTarget.y, W, H);
-  cam.updateMatrixWorld();
-
-  // 2. 寶箱和標題在螢幕上佔的範圍，掉落物要避開
-  const toScreen = (v) => {
-    const p = v.clone().project(cam);
-    return { x: ((p.x + 1) / 2) * W, y: ((1 - p.y) / 2) * H };
-  };
-  const corners = [];
-  for (const x of [box.min.x, box.max.x])
-    for (const y of [box.min.y, box.max.y])
-      for (const z of [box.min.z, box.max.z]) corners.push(toScreen(new THREE.Vector3(x, y, z)));
-  const chestScreen = {
-    left: Math.min(...corners.map((c) => c.x)),
-    right: Math.max(...corners.map((c) => c.x)),
-    top: Math.min(...corners.map((c) => c.y)),
-    bottom: Math.max(...corners.map((c) => c.y)),
-  };
-  // 手機打開卡片時標題會淡出，不用避開
   const label = container.querySelector(".floating-label").getBoundingClientRect();
   const sectionTop = container.getBoundingClientRect().top;
+  // 手機打開卡片時標題會淡出，不用避開
   const labelBottom = mobile && selected ? region.y0 : label.bottom - sectionTop;
-  const center = { x: (chestScreen.left + chestScreen.right) / 2, y: (chestScreen.top + chestScreen.bottom) / 2 };
 
-  // 3. 以寶箱為中心往外鋪一張對稱的格子，挑離寶箱最近的格子；
-  //    不夠放就先縮小間距、再縮小掉落物
+  // 1. 鏡頭要退多遠：讓寶箱佔可用範圍高度的 frac（預設 3 成），窄的時候還要看寬度
+  //    回傳那個鏡頭，和寶箱在螢幕上佔的範圍（掉落物要避開）
+  function frameChest(frac) {
+    const zForHeight = (size.y * H) / (frac * regionH * viewH(1));
+    const zForWidth = (size.x * W) / (frac * 1.4 * regionW * viewH(1) * camera.aspect);
+    const z = Math.max(CAMERA_Z, zForHeight, zForWidth);
+    const cam = camera.clone();
+    cam.position.z = z;
+    cam.position.y = cameraTargetY;
+    cam.setViewOffset(W, H, viewOffsetTarget.x, viewOffsetTarget.y, W, H);
+    cam.updateMatrixWorld();
+    const corners = [];
+    for (const x of [box.min.x, box.max.x])
+      for (const y of [box.min.y, box.max.y])
+        for (const zz of [box.min.z, box.max.z]) {
+          const p = new THREE.Vector3(x, y, zz).project(cam);
+          corners.push({ x: ((p.x + 1) / 2) * W, y: ((1 - p.y) / 2) * H });
+        }
+    const chest = {
+      left: Math.min(...corners.map((c) => c.x)),
+      right: Math.max(...corners.map((c) => c.x)),
+      top: Math.min(...corners.map((c) => c.y)),
+      bottom: Math.max(...corners.map((c) => c.y)),
+    };
+    return { z, cam, chest };
+  }
+
+  // 2. 依類別分區排：放得下最好；放不下先縮小寶箱、再縮小作品
   const basePx = mobile ? 54 : 78; // 掉落物在螢幕上的大小
+  // 寬的範圍先試擺在寶箱左右、窄的先試上下；這種怎麼縮都放不下才換另一種
+  // （不然手機會為了不縮小作品，選到左右兩條很窄的欄）
+  const modes = regionW > regionH * 1.25 ? ["sides", "rows"] : ["rows", "sides"];
+  let plan = null;
+  search: for (const mode of modes) {
+    for (const shrink of [1, 0.85, 0.72, 0.62]) {
+      for (const frac of [0.3, 0.24, 0.19]) {
+        const f = frameChest(frac);
+        const itemPx = basePx * shrink;
+        const r = groupSpots(mode, region, f.chest, Math.max(region.y0, labelBottom) + itemPx * 0.3, itemPx, mobile);
+        if (r) {
+          plan = { ...f, ...r, itemPx };
+          break search;
+        }
+      }
+    }
+  }
+  // 怎樣都放不下（很矮的視窗）：退回原本的排法，以寶箱為中心往外挑最近的空格，不分類
+  if (!plan) {
+    const f = frameChest(0.3);
+    plan = { ...f, ...ringSpots(region, f.chest, labelBottom, basePx), labels: [] };
+  }
+  cameraTargetZ = plan.z;
+
+  // 3. 螢幕座標 → 寶箱前方那個平面上的 3D 座標
+  const planeZ = box.max.z + 2;
+  const plane = new THREE.Plane(new THREE.Vector3(0, 0, 1), -planeZ);
+  const worldPerPx = viewH(cameraTargetZ - planeZ) / H;
+  const itemSize = plan.itemPx * worldPerPx;
+  const mouth = chestMouth(box);
+  const toWorld = (s) => {
+    raycaster.setFromCamera(new THREE.Vector2((s.x / W) * 2 - 1, -(s.y / H) * 2 + 1), plan.cam);
+    const v = new THREE.Vector3();
+    raycaster.ray.intersectPlane(plane, v);
+    return v;
+  };
+
+  items.forEach((item, i) => {
+    const s = plan.spots[i] || plan.spots[plan.spots.length - 1];
+    item.size = itemSize;
+    // 從寶箱噴出來的先等蓋子全開（animate() 裡的 launch）；還在等的時候重排（打開卡片、改視窗大小）也一樣繼續等
+    const fromMouth = fromChest || pendingLaunch === "drop";
+    item.from = fromMouth ? mouth.clone() : item.mesh.position.clone();
+    item.to = toWorld(s);
+    item.start = fromMouth ? Infinity : now();
+    item.duration = fromMouth ? 0.9 : 0.5;
+    item.arc = fromMouth ? itemSize * 3 : 0;
+    if (fromMouth) item.mesh.visible = false;
+    item.state = "flying";
+  });
+
+  // 類別名稱：記住 3D 位置，每一幀投影回螢幕（跟著鏡頭移動），那一類的作品都落地了才顯示
+  setGroupLabels(plan.labels.map((l) => ({ ...l, anchor: toWorld(l) })));
+}
+
+// 依 projects.json 的類別順序分組：[{ name, idx: [作品在 projects 裡的位置] }]
+function projectGroups() {
+  const groups = [];
+  projects.forEach((p, i) => {
+    const g = groups[groups.length - 1];
+    if (g && g.name === p.category) g.idx.push(i);
+    else groups.push({ name: p.category, idx: [i] });
+  });
+  return groups;
+}
+
+// 類別分區：每個類別排成一塊（上面一行類別名稱、下面作品排成幾欄）。
+// mode "sides" 把類別塊擺在寶箱左右兩邊，"rows" 擺在寶箱上下。
+// 放得下就回傳 { spots: 每個作品的螢幕座標, labels: 每個類別名稱的左上角 }，放不下回傳 null
+function groupSpots(mode, region, chest, top, itemPx, mobile) {
+  const groups = projectGroups();
+  const step = itemPx * 1.22; // 一格的寬高（作品 + 間距）
+  const labelH = mobile ? 24 : 28; // 類別名稱那一行
+  const gapX = step * 0.55; // 同一行兩個類別塊之間
+  const gapY = mobile ? 10 : 16; // 上下兩個類別塊之間
+  const pad = itemPx * 0.35; // 離寶箱、樹和花草至少這麼遠
+  const margin = mobile ? 10 : 28; // 離畫面左右邊緣
+  const left = region.x0 + margin;
+  const right = region.x1 - margin;
+  const bottom = region.y1 - 8;
+  const cx = (chest.left + chest.right) / 2;
+  const cy = (chest.top + chest.bottom) / 2;
+
+  // 類別塊至少要跟類別名稱一樣寬，不然「實驗室研究/計畫」會撞到旁邊那一塊的名稱
+  const makeBlock = (g, maxCols) => {
+    const cols = Math.max(1, Math.min(g.idx.length, maxCols));
+    const rows = Math.ceil(g.idx.length / cols);
+    return { g, cols, rows, w: Math.max(cols * step, labelWidth(g.name, mobile) + 12), h: labelH + rows * step };
+  };
+  const colsFor = (width) => Math.floor(width / step);
+
+  // 排好的類別塊（左上角 x, y）換成作品座標和類別名稱位置，順便檢查有沒有撞到寶箱、樹和花草、超出範圍
+  const blocked = [chest, ...decoRects].map((r) => ({ left: r.left - pad, right: r.right + pad, top: r.top - pad, bottom: r.bottom + pad }));
+  function finish(placed) {
+    const spots = [];
+    const labels = [];
+    const half = itemPx / 2;
+    for (const { b, x, y } of placed) {
+      labels.push({ name: b.g.name, x, y });
+      for (const [n, pi] of b.g.idx.entries()) {
+        const sx = x + (n % b.cols) * step + step / 2;
+        const sy = y + labelH + Math.floor(n / b.cols) * step + step / 2;
+        if (sx - half < region.x0 + 4 || sx + half > region.x1 - 4 || sy - half < top || sy + half > bottom) return null;
+        if (blocked.some((r) => sx + half > r.left && sx - half < r.right && sy + half > r.top && sy - half < r.bottom)) return null;
+        spots[pi] = { x: sx, y: sy };
+      }
+    }
+    return { spots, labels };
+  }
+
+  // 寶箱左右兩邊各一欄：前 k 個類別在左、其他在右，挑兩邊高度最平均的 k
+  function sides() {
+    const wl = chest.left - pad - left;
+    const wr = right - (chest.right + pad);
+    if (colsFor(wl) < 2 || colsFor(wr) < 2) return null;
+    const hOf = (bs) => bs.reduce((s, b) => s + b.h, 0) + gapY * (bs.length - 1);
+    let best = null;
+    for (let k = 1; k < groups.length; k++) {
+      const L = groups.slice(0, k).map((g) => makeBlock(g, colsFor(wl)));
+      const R = groups.slice(k).map((g) => makeBlock(g, colsFor(wr)));
+      const h = Math.max(hOf(L), hOf(R));
+      if (h > bottom - top) continue;
+      if (!best || h < best.h) best = { L, R, h };
+    }
+    if (!best) return null;
+    const placed = [];
+    // 每一欄上下置中對齊寶箱（超出就貼著上下界）；左欄靠寶箱那一側對齊，右欄也是
+    const stack = (bs, xOf) => {
+      const hTotal = hOf(bs);
+      let y = Math.min(Math.max(cy - hTotal / 2, top), bottom - hTotal);
+      for (const b of bs) {
+        placed.push({ b, x: xOf(b), y });
+        y += b.h + gapY;
+      }
+    };
+    const lw = Math.max(...best.L.map((b) => b.w));
+    stack(best.L, () => Math.max(left, chest.left - pad - step * 0.3 - lw)); // 太靠近寶箱的話 finish() 會判定撞到
+    stack(best.R, () => chest.right + pad + step * 0.3);
+    return finish(placed);
+  }
+
+  // 寶箱上下：類別塊像文字一樣一行一行排（太寬就換行），前幾行放上面、其他放下面
+  function rows() {
+    const width = right - left;
+    const maxCols = colsFor(width);
+    if (maxCols < 2) return null;
+    const lines = [];
+    for (const g of groups) {
+      const b = makeBlock(g, maxCols);
+      const line = lines[lines.length - 1];
+      if (line && line.w + gapX + b.w <= width) {
+        line.blocks.push(b);
+        line.w += gapX + b.w;
+        line.h = Math.max(line.h, b.h);
+      } else lines.push({ blocks: [b], w: b.w, h: b.h });
+    }
+    const above = chest.top - pad - top;
+    const below = bottom - (chest.bottom + pad);
+    const hOf = (ls) => ls.reduce((s, l) => s + l.h, 0) + gapY * Math.max(0, ls.length - 1);
+    let best = null;
+    for (let k = 0; k <= lines.length; k++) {
+      const A = lines.slice(0, k);
+      const B = lines.slice(k);
+      if (hOf(A) > above || hOf(B) > below) continue;
+      const score = Math.abs(hOf(A) / Math.max(1, above) - hOf(B) / Math.max(1, below)); // 上下佔的比例越接近越好
+      if (!best || score < best.score) best = { A, B, score };
+    }
+    if (!best) return null;
+    const placed = [];
+    const put = (l, y) => {
+      let x = Math.min(Math.max(cx - l.w / 2, left), right - l.w);
+      for (const b of l.blocks) {
+        placed.push({ b, x, y });
+        x += b.w + gapX;
+      }
+    };
+    // 上面那幾行貼著寶箱往上疊，下面的貼著寶箱往下疊
+    let y = chest.top - pad - hOf(best.A);
+    for (const l of best.A) {
+      put(l, y);
+      y += l.h + gapY;
+    }
+    y = chest.bottom + pad;
+    for (const l of best.B) {
+      put(l, y);
+      y += l.h + gapY;
+    }
+    return finish(placed);
+  }
+
+  return mode === "sides" ? sides() : rows();
+}
+
+// 原本的排法：以寶箱為中心往外鋪一張對稱的格子，挑離寶箱最近的格子；不夠放就先縮小間距、再縮小掉落物
+function ringSpots(region, chestScreen, labelBottom, basePx) {
+  const W = screenW;
+  const H = screenH;
+  const center = { x: (chestScreen.left + chestScreen.right) / 2, y: (chestScreen.top + chestScreen.bottom) / 2 };
   let spots = [];
   let itemPx = basePx;
   for (const shrink of [1, 0.85, 0.7, 0.6]) {
@@ -602,30 +803,49 @@ function layoutItems(fromChest) {
   }
   spots.sort((a, b) => a.d - b.d);
   spots = spots.slice(0, projects.length).sort((a, b) => a.y - b.y || a.x - b.x);
+  return { spots, itemPx };
+}
 
-  // 4. 螢幕座標 → 寶箱前方那個平面上的 3D 座標
-  const planeZ = box.max.z + 2;
-  const plane = new THREE.Plane(new THREE.Vector3(0, 0, 1), -planeZ);
-  const worldPerPx = viewH(cameraTargetZ - planeZ) / H;
-  const itemSize = itemPx * worldPerPx;
-  const mouth = chestMouth(box);
+// 類別名稱在畫面上有多寬（字級要跟 css/chest.css 的 .chest-group-label 一樣，前面那條色塊 4px + 間距）
+const measureCtx = document.createElement("canvas").getContext("2d");
+function labelWidth(text, mobile) {
+  const size = mobile ? 12 : 14;
+  measureCtx.font = `700 ${size}px "Noto Sans TC", sans-serif`;
+  return measureCtx.measureText(text).width + 4 + (mobile ? 5 : 7);
+}
 
-  items.forEach((item, i) => {
-    const s = spots[i] || spots[spots.length - 1];
-    raycaster.setFromCamera(new THREE.Vector2((s.x / W) * 2 - 1, -(s.y / H) * 2 + 1), cam);
-    const target = new THREE.Vector3();
-    raycaster.ray.intersectPlane(plane, target);
-    item.size = itemSize;
-    // 從寶箱噴出來的先等蓋子全開（animate() 裡的 launch）；還在等的時候重排（打開卡片、改視窗大小）也一樣繼續等
-    const fromMouth = fromChest || pendingLaunch === "drop";
-    item.from = fromMouth ? mouth.clone() : item.mesh.position.clone();
-    item.to = target;
-    item.start = fromMouth ? Infinity : now();
-    item.duration = fromMouth ? 0.9 : 0.5;
-    item.arc = fromMouth ? itemSize * 3 : 0;
-    if (fromMouth) item.mesh.visible = false;
-    item.state = "flying";
+// ---- 類別名稱標籤 ----
+let groupLabels = []; // { name, anchor: Vector3, el }
+const groupLabelLayer = document.createElement("div");
+groupLabelLayer.className = "chest-group-labels";
+container.appendChild(groupLabelLayer);
+
+function setGroupLabels(list) {
+  // 名稱一樣的沿用原本的元素（重排時直接移過去，不會閃一下）
+  const old = new Map(groupLabels.map((l) => [l.name, l.el]));
+  groupLabels = list.map((l) => {
+    let e = old.get(l.name);
+    if (e) old.delete(l.name);
+    else {
+      e = el("div", "chest-group-label", l.name);
+      groupLabelLayer.append(e);
+    }
+    return { name: l.name, anchor: l.anchor, el: e };
   });
+  old.forEach((e) => e.remove());
+}
+
+function updateGroupLabels() {
+  if (!groupLabels.length) return;
+  const W = renderer.domElement.clientWidth;
+  const H = renderer.domElement.clientHeight;
+  for (const l of groupLabels) {
+    const ready = dropped && items.every((i) => i.project.category !== l.name || i.state === "landed");
+    l.el.classList.toggle("show", ready);
+    if (!ready) continue;
+    const p = l.anchor.clone().project(camera);
+    l.el.style.transform = `translate(${((p.x + 1) / 2) * W}px, ${((1 - p.y) / 2) * H}px)`;
+  }
 }
 
 // 蓋子從現在到全開還要幾秒（估算，給鏡頭和草地決定要拉多長）
@@ -979,6 +1199,7 @@ function animate() {
 
   updateItems();
   updateLabel();
+  updateGroupLabels();
   renderer.render(scene, camera);
 }
 

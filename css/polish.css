@@ -242,7 +242,7 @@
 
 /* ---- 區塊標題：統一成深色粗體 + 一小段漸層線 ---- */
 #block-3 .u-text-1,
-#research .u-text-1,
+.research-section .u-text-1,
 #sec-6049 > .u-sheet > .u-text-1 {
   font-size: clamp(2rem, 4vw, 2.75rem);
   font-weight: 700;
@@ -250,17 +250,18 @@
   color: var(--text) !important;
 }
 
-/* 學歷區塊在手機寬度有 u-align-left-sm/xs，標題會靠左、底下的線卻置中 */
+/* 學歷、關於我、研究方向在手機寬度有 u-align-left-sm/xs，標題會靠左、底下的線卻置中 */
+.research-section .u-text-1,
 #sec-6049 > .u-sheet > .u-text-1 {
   text-align: center;
 }
 
-#research .u-text-1,
+.research-section .u-text-1,
 #sec-6049 > .u-sheet > .u-text-1 {
   margin-top: 96px;
 }
 
-#research .u-line-1,
+.research-section .u-line-1,
 #sec-6049 .u-line-1 {
   width: 64px !important; /* 蓋過 .u-expanded-width-xs 的 width: 100% !important */
   height: 4px;

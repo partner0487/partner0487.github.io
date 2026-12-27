@@ -11,8 +11,8 @@
   .hero-cta,
   #block-3 .u-text-1,
   #block-3 .u-text-2,
-  #research .u-text-1,
-  #research .research-text,
+  .research-section .u-text-1,
+  .research-section .research-text,
   #sec-6049 > .u-sheet > .u-text-1,
   #sec-6049 .u-list-item,
   #sec-704a .product-title,
@@ -21,7 +21,7 @@
   opacity: 0;
 }
 
-.rv-on :where(#research .u-line-1, #sec-6049 .u-line-1) {
+.rv-on :where(.research-section .u-line-1, #sec-6049 .u-line-1) {
   transform: scaleX(0);
 }
 

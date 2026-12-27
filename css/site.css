@@ -46,6 +46,11 @@
   line-height: 1.9;
 }
 
+/* 同一區有好幾段時，段落之間不用隔那麼開 */
+.research-section .research-text + .research-text {
+  margin-top: 14px;
+}
+
 /* 學歷：高度跟著內容長 */
 #sec-6049 .u-sheet-1 {
   padding-bottom: 60px;

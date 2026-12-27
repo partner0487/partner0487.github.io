@@ -858,7 +858,9 @@ function fillCard(project) {
   langIcon.alt = "";
   lang.append(langIcon, langNames[project.lang] || project.lang);
   const links = el("div", "chest-card-links");
-  if (project.private) links.append(el("span", "chest-card-private", "程式碼暫不公開")); // repo 目前設成私人
+  // 沒有連結時說明原因：note 自己寫（例如程式碼沒保留），private 是 repo 目前設成私人
+  const noLink = project.note || (project.private && "程式碼暫不公開");
+  if (noLink) links.append(el("span", "chest-card-private", noLink));
   for (const link of project.links) {
     const a = el("a", "", link.label);
     a.href = link.url;

@@ -33,7 +33,8 @@
     langIcon.alt = "";
     lang.append(langIcon, langNames[p.lang] || p.lang);
     const links = el("div", "plist-links");
-    if (p.private) links.append(el("span", "plist-private", "程式碼暫不公開"));
+    const noLink = p.note || (p.private && "程式碼暫不公開"); // 同 chest.js
+    if (noLink) links.append(el("span", "plist-private", noLink));
     for (const link of p.links) {
       const a = el("a", "", link.label);
       a.href = link.url;

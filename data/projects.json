@@ -27,7 +27,7 @@
     "projects": [
       {
         "name": "二遊更新日曆",
-        "desc": "自動抓原神、星鐵、鳴潮、異環的官網公告，整理成日曆看板，可以一鍵同步到 Google 日曆；重複匯出會自動更新，不會塞爆日曆，也能一鍵清掉。",
+        "desc": "自動抓原神、星鐵、鳴潮、異環、絕區零的官網公告，把版本更新、卡池和活動日期整理成日曆看板；不用登入就能訂閱到 Google、Apple 或 Outlook 日曆，新活動會自動同步過去。",
         "lang": "python",
         "icon": "images/projects/hoyo-calendar.png",
         "links": [
@@ -88,6 +88,16 @@
           { "label": "GitHub", "url": "https://github.com/partner0487/BeyondWatch" },
           { "label": "網站", "url": "https://beyond-watch.vercel.app" },
           { "label": "下載", "url": "https://github.com/partner0487/BeyondWatch/releases/latest" }
+        ]
+      },
+      {
+        "name": "LOL KillFeed Maker",
+        "desc": "英雄聯盟的擊殺通知和擊殺公告產生器：選擊殺者、助攻和被擊殺的英雄，排好順序後播放動畫，匯出透明 PNG、WebM、MP4 或 GIF，拿去剪片、做縮圖或疊在直播上。外觀、圖示、音效和台服播報員的語音都用遊戲裡的原檔，全部在瀏覽器裡完成，不用安裝。",
+        "lang": "react",
+        "icon": "images/projects/lol-killfeed.png",
+        "links": [
+          { "label": "GitHub", "url": "https://github.com/partner0487/LOL_KillFeed_Maker" },
+          { "label": "網站", "url": "https://lolkillfeedmaker.vercel.app" }
         ]
       }
     ]
